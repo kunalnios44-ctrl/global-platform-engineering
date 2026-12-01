@@ -6,9 +6,6 @@ on:
   pull_request:
     branches: [ main ]
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
 jobs:
   verify-and-build:
     runs-on: ubuntu-latest
@@ -22,11 +19,6 @@ jobs:
         with:
           go-version: "1.22"
           cache: false
-
-      - name: Set up Terraform (Azure Infra)
-        uses: hashicorp/setup-terraform@v3
-        with:
-          terraform_version: "1.8.0"
 
       - name: Static Analysis & Race Tests
         run: |
