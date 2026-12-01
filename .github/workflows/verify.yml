@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.22"
+          cache: false
+
+      - name: Static analysis
+        run: go vet ./...
+
+      - name: Unit and race tests
+        run: go test -v -race ./...
+
+      - name: Build packages and binaries
+        run: |
+          mkdir -p bin
+          if [ -d "cmd/svargad" ]; then
+            CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o bin/svargad ./cmd/svargad
+          fi
+          if [ -d "cmd/svargactl" ]; then
+            CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o bin/svargactl ./cmd/svargactl
+          fi
+          go build ./...
+          
