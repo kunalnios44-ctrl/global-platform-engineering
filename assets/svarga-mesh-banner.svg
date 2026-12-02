@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
+<title id="title">Svarga Mesh Core</title><desc id="desc">Distributed systems foundations in Go, with a connected mesh network motif.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset=".55" stop-color="#10243b"/><stop offset="1" stop-color="#081522"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55e6c1"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#3b82f6" stop-opacity=".28"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="520" rx="28" fill="url(#bg)"/><circle cx="1260" cy="260" r="330" fill="url(#glow)"/>
+<g stroke="#4c82a8" stroke-opacity=".48" stroke-width="3" fill="none">
+<path d="M1040 150 1190 90 1345 165 1450 285 1310 385 1150 340 1040 150M1190 90 1310 385M1040 150 1450 285M1190 90 1150 340M1345 165 1150 340M1345 165 1310 385"/>
+<path d="M960 270 1040 150M960 270 1150 340M960 270 1310 385" stroke-opacity=".25"/>
+</g>
+<g fill="#0c1c2d" stroke="url(#accent)" stroke-width="5">
+<circle cx="1040" cy="150" r="18"/><circle cx="1190" cy="90" r="18"/><circle cx="1345" cy="165" r="18"/><circle cx="1450" cy="285" r="18"/><circle cx="1310" cy="385" r="18"/><circle cx="1150" cy="340" r="18"/><circle cx="960" cy="270" r="18"/>
+</g>
+<g fill="#dbeafe" font-family="Inter,Segoe UI,Arial,sans-serif">
+<text x="112" y="150" font-size="26" letter-spacing="7" fill="#75e7cf" font-weight="700">DISTRIBUTED SYSTEMS • GO</text>
+<text x="108" y="245" font-size="82" font-weight="800" letter-spacing="-2">SVARGA MESH</text>
+<text x="112" y="330" font-size="82" font-weight="800" letter-spacing="-2" fill="url(#accent)">CORE</text>
+<text x="115" y="395" font-size="25" fill="#a9bfd5">Foundations for a resilient distributed control plane</text>
+<text x="115" y="458" font-size="18" fill="#7793ad" letter-spacing="3">WAL  /  CONSENSUS PRIMITIVES  /  FENCING  /  STATE MACHINE</text>
+</g>
+<path d="M110 180h450" stroke="url(#accent)" stroke-width="3" opacity=".8"/>
+</svg>
