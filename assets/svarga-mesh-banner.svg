@@ -1,24 +1,130 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
-<title id="title">Svarga Mesh Core</title><desc id="desc">Distributed systems foundations in Go, with a connected mesh network motif.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560" role="img" aria-labelledby="title desc">
+<title id="title">Svarga Mesh Core — Distributed Systems Foundations</title>
+<desc id="desc">Premium dark technical banner for Svarga Mesh Core, highlighting WAL, fencing, consensus foundations and deterministic state-machine work.</desc>
+
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset=".55" stop-color="#10243b"/><stop offset="1" stop-color="#081522"/></linearGradient>
-  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55e6c1"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
-  <radialGradient id="glow"><stop stop-color="#3b82f6" stop-opacity=".28"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#030712"/>
+    <stop offset=".48" stop-color="#071426"/>
+    <stop offset="1" stop-color="#020617"/>
+  </linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#22d3ee"/>
+    <stop offset=".48" stop-color="#60a5fa"/>
+    <stop offset="1" stop-color="#a78bfa"/>
+  </linearGradient>
+  <linearGradient id="cyanBlue" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#22d3ee"/>
+    <stop offset="1" stop-color="#3b82f6"/>
+  </linearGradient>
+  <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#60a5fa"/>
+    <stop offset="1" stop-color="#a78bfa"/>
+  </linearGradient>
+  <radialGradient id="halo">
+    <stop offset="0" stop-color="#38bdf8" stop-opacity=".22"/>
+    <stop offset=".45" stop-color="#2563eb" stop-opacity=".10"/>
+    <stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="8" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="24"/>
+  </filter>
+  <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+    <path d="M44 0H0V44" fill="none" stroke="#7dd3fc" stroke-opacity=".055"/>
+  </pattern>
+  <pattern id="micro" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#93c5fd" opacity=".12"/>
+  </pattern>
 </defs>
-<rect width="1600" height="520" rx="28" fill="url(#bg)"/><circle cx="1260" cy="260" r="330" fill="url(#glow)"/>
-<g stroke="#4c82a8" stroke-opacity=".48" stroke-width="3" fill="none">
-<path d="M1040 150 1190 90 1345 165 1450 285 1310 385 1150 340 1040 150M1190 90 1310 385M1040 150 1450 285M1190 90 1150 340M1345 165 1150 340M1345 165 1310 385"/>
-<path d="M960 270 1040 150M960 270 1150 340M960 270 1310 385" stroke-opacity=".25"/>
+
+<rect width="1600" height="560" rx="30" fill="url(#bg)"/>
+<rect x="20" y="20" width="1560" height="520" rx="22" fill="url(#grid)"/>
+<rect x="20" y="20" width="1560" height="520" rx="22" fill="url(#micro)"/>
+
+<!-- ambient light -->
+<ellipse cx="1260" cy="285" rx="430" ry="310" fill="url(#halo)"/>
+<ellipse cx="1390" cy="170" rx="190" ry="120" fill="#2563eb" opacity=".08" filter="url(#soft)"/>
+
+<!-- premium frame -->
+<path d="M42 105V62Q42 42 62 42H310" fill="none" stroke="url(#edge)" stroke-width="2"/>
+<path d="M1290 518H1538Q1558 518 1558 498V455" fill="none" stroke="url(#edge)" stroke-width="2"/>
+<path d="M42 455V498Q42 518 62 518H310" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+<path d="M1290 42H1538Q1558 42 1558 62V105" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+
+<!-- left monogram -->
+<g transform="translate(112 92)">
+  <circle cx="82" cy="82" r="72" fill="#07111f" stroke="#16385d" stroke-width="2"/>
+  <circle cx="82" cy="82" r="59" fill="none" stroke="url(#edge)" stroke-width="2" opacity=".8"/>
+  <path d="M54 48L108 48L126 66L96 96L66 96L38 124L38 98L66 70L96 70L108 58L54 58Z"
+        fill="url(#cyanBlue)" filter="url(#glow)"/>
+  <path d="M49 124L77 96L105 96L115 86" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="129" cy="67" r="5" fill="#67e8f9" filter="url(#glow)"/>
+  <circle cx="38" cy="124" r="4" fill="#a78bfa" filter="url(#glow)"/>
 </g>
-<g fill="#0c1c2d" stroke="url(#accent)" stroke-width="5">
-<circle cx="1040" cy="150" r="18"/><circle cx="1190" cy="90" r="18"/><circle cx="1345" cy="165" r="18"/><circle cx="1450" cy="285" r="18"/><circle cx="1310" cy="385" r="18"/><circle cx="1150" cy="340" r="18"/><circle cx="960" cy="270" r="18"/>
+
+<!-- heading -->
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+  <text x="112" y="270" font-size="20" font-weight="700" letter-spacing="6" fill="#67e8f9">SVARGA / CORE SYSTEMS</text>
+  <text x="108" y="358" font-size="76" font-weight="850" letter-spacing="-2" fill="#f8fafc">SVARGA MESH</text>
+  <text x="110" y="438" font-size="76" font-weight="850" letter-spacing="-2" fill="url(#edge)">CORE</text>
+  <path d="M112 465H620" stroke="url(#edge)" stroke-width="2" opacity=".75"/>
+  <text x="112" y="502" font-size="19" letter-spacing="2.4" fill="#94a3b8">GO  •  WAL  •  FENCING  •  CONSENSUS FOUNDATIONS  •  STATE MACHINE</text>
 </g>
-<g fill="#dbeafe" font-family="Inter,Segoe UI,Arial,sans-serif">
-<text x="112" y="150" font-size="26" letter-spacing="7" fill="#75e7cf" font-weight="700">DISTRIBUTED SYSTEMS • GO</text>
-<text x="108" y="245" font-size="82" font-weight="800" letter-spacing="-2">SVARGA MESH</text>
-<text x="112" y="330" font-size="82" font-weight="800" letter-spacing="-2" fill="url(#accent)">CORE</text>
-<text x="115" y="395" font-size="25" fill="#a9bfd5">Foundations for a resilient distributed control plane</text>
-<text x="115" y="458" font-size="18" fill="#7793ad" letter-spacing="3">WAL  /  CONSENSUS PRIMITIVES  /  FENCING  /  STATE MACHINE</text>
+
+<!-- distributed mesh visual -->
+<g transform="translate(920 78)">
+  <!-- orbit rings -->
+  <ellipse cx="300" cy="205" rx="278" ry="166" fill="none" stroke="#38bdf8" stroke-opacity=".10" stroke-width="2"/>
+  <ellipse cx="300" cy="205" rx="225" ry="132" fill="none" stroke="#818cf8" stroke-opacity=".12" stroke-width="2"/>
+  <ellipse cx="300" cy="205" rx="160" ry="94" fill="none" stroke="#22d3ee" stroke-opacity=".13" stroke-width="2"/>
+
+  <!-- connections -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M300 205L105 104L78 285L300 378L510 284L494 105Z" stroke="#38bdf8" stroke-opacity=".32" stroke-width="2"/>
+    <path d="M300 205L494 105L510 284L300 378L105 104Z" stroke="#818cf8" stroke-opacity=".22" stroke-width="2"/>
+    <path d="M300 205L105 104M300 205L494 105M300 205L510 284M300 205L300 378M300 205L78 285" stroke="url(#edge)" stroke-opacity=".42" stroke-width="2"/>
+  </g>
+
+  <!-- central server/core -->
+  <g transform="translate(240 132)">
+    <path d="M60 0L126 38V116L60 154L-6 116V38Z" fill="#081827" stroke="url(#edge)" stroke-width="3"/>
+    <path d="M18 51L60 27L102 51L60 75Z" fill="#0c2940" stroke="#67e8f9" stroke-opacity=".75"/>
+    <path d="M18 77L60 101L102 77M18 103L60 127L102 103" fill="none" stroke="#3b82f6" stroke-opacity=".65" stroke-width="2"/>
+    <circle cx="60" cy="51" r="6" fill="#67e8f9" filter="url(#glow)"/>
+  </g>
+
+  <!-- nodes -->
+  <g fill="#071426" stroke-width="3">
+    <circle cx="105" cy="104" r="15" stroke="#22d3ee"/>
+    <circle cx="494" cy="105" r="15" stroke="#60a5fa"/>
+    <circle cx="510" cy="284" r="15" stroke="#a78bfa"/>
+    <circle cx="300" cy="378" r="15" stroke="#22d3ee"/>
+    <circle cx="78" cy="285" r="15" stroke="#60a5fa"/>
+  </g>
+  <g fill="#e0f2fe">
+    <circle cx="105" cy="104" r="4"/><circle cx="494" cy="105" r="4"/>
+    <circle cx="510" cy="284" r="4"/><circle cx="300" cy="378" r="4"/><circle cx="78" cy="285" r="4"/>
+  </g>
+
+  <!-- telemetry ticks -->
+  <g font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" letter-spacing="2" fill="#64748b">
+    <text x="18" y="48">NODE MESH</text>
+    <text x="448" y="398">CONTROL PLANE</text>
+    <text x="185" y="430">RELIABLE STORAGE</text>
+  </g>
+
+  <!-- active signal -->
+  <path d="M95 104C168 72 232 78 300 118C372 160 421 163 494 105" fill="none" stroke="#67e8f9" stroke-width="2" stroke-dasharray="7 10" opacity=".65"/>
+  <circle cx="300" cy="118" r="5" fill="#67e8f9" filter="url(#glow)"/>
 </g>
-<path d="M110 180h450" stroke="url(#accent)" stroke-width="3" opacity=".8"/>
+
+<!-- subtle metadata -->
+<g font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" letter-spacing="3" fill="#475569">
+  <text x="112" y="74">DISTRIBUTED SYSTEMS ENGINEERING</text>
+  <text x="1330" y="500">FOUNDATION LAYER</text>
+</g>
 </svg>
