@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+<title id="title">Svarga Mesh Core Architecture</title>
+<desc id="desc">Architecture diagram showing the Svarga CLI and daemon above deterministic state-machine and consensus foundations, with fencing and WAL storage below, plus Go tests, vet and build verification.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#050b16"/><stop offset=".5" stop-color="#0b1728"/><stop offset="1" stop-color="#050914"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0ea5e9"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+  <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+  <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#059669"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#60a5fa" stroke-opacity=".055"/></pattern>
+  <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#38bdf8"/></marker>
+</defs>
+
+<rect width="1600" height="980" rx="28" fill="url(#bg)"/>
+<rect x="24" y="24" width="1552" height="932" rx="22" fill="url(#grid)"/>
+
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+  <text x="80" y="82" font-size="18" font-weight="700" letter-spacing="5" fill="#67e8f9">SVARGA MESH CORE / SYSTEM ARCHITECTURE</text>
+  <text x="80" y="116" font-size="14" fill="#64748b">Current repository structure — only implemented components are shown.</text>
+
+  <!-- Layer labels -->
+  <text x="80" y="170" font-size="13" font-weight="700" letter-spacing="3" fill="#94a3b8">INTERFACE</text>
+  <text x="80" y="352" font-size="13" font-weight="700" letter-spacing="3" fill="#94a3b8">CORE LOGIC</text>
+  <text x="80" y="570" font-size="13" font-weight="700" letter-spacing="3" fill="#94a3b8">DURABILITY &amp; SAFETY</text>
+  <text x="80" y="792" font-size="13" font-weight="700" letter-spacing="3" fill="#94a3b8">VERIFICATION</text>
+
+  <!-- Interface boxes -->
+  <g stroke-width="2">
+    <rect x="260" y="145" width="330" height="145" rx="18" fill="#0b2035" stroke="#38bdf8"/>
+    <rect x="1010" y="145" width="330" height="145" rx="18" fill="#101b35" stroke="#818cf8"/>
+  </g>
+  <g>
+    <circle cx="305" cy="190" r="20" fill="#06263a" stroke="#22d3ee" stroke-width="2"/>
+    <text x="295" y="197" font-size="17" font-weight="800" fill="#67e8f9">CLI</text>
+    <text x="340" y="190" font-size="22" font-weight="800" fill="#f8fafc">svargactl</text>
+    <text x="340" y="218" font-size="14" fill="#94a3b8">version • status • help</text>
+    <path d="M292 244H552" stroke="#1e4c70"/>
+    <text x="292" y="270" font-size="13" fill="#64748b">cmd/svargactl</text>
+  </g>
+  <g>
+    <circle cx="1055" cy="190" r="20" fill="#18153b" stroke="#a78bfa" stroke-width="2"/>
+    <text x="1048" y="197" font-size="16" font-weight="800" fill="#c4b5fd">D</text>
+    <text x="1090" y="190" font-size="22" font-weight="800" fill="#f8fafc">svargad</text>
+    <text x="1090" y="218" font-size="14" fill="#94a3b8">health • version • shutdown</text>
+    <path d="M1042 244H1302" stroke="#39326c"/>
+    <text x="1042" y="270" font-size="13" fill="#64748b">cmd/svargad</text>
+  </g>
+
+  <!-- Core -->
+  <rect x="350" y="330" width="900" height="205" rx="22" fill="#07111f" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="375" y="355" width="250" height="155" rx="16" fill="#09233a" stroke="#22d3ee" stroke-width="2"/>
+  <rect x="675" y="355" width="250" height="155" rx="16" fill="#151b38" stroke="#818cf8" stroke-width="2"/>
+  <rect x="975" y="355" width="250" height="155" rx="16" fill="#102b25" stroke="#34d399" stroke-width="2"/>
+  <text x="380" y="342" font-size="11" letter-spacing="2" fill="#60a5fa">DETERMINISTIC CORE</text>
+
+  <text x="405" y="395" font-size="20" font-weight="800" fill="#f8fafc">State Machine</text>
+  <text x="405" y="425" font-size="14" fill="#94a3b8">Explicit state transitions</text>
+  <text x="405" y="450" font-size="14" fill="#94a3b8">Deterministic application</text>
+  <text x="405" y="480" font-size="12" fill="#38bdf8">internal/statemachine</text>
+
+  <text x="705" y="395" font-size="20" font-weight="800" fill="#f8fafc">Consensus State</text>
+  <text x="705" y="425" font-size="14" fill="#94a3b8">Consensus foundations</text>
+  <text x="705" y="450" font-size="14" fill="#94a3b8">State &amp; transition primitives</text>
+  <text x="705" y="480" font-size="12" fill="#a78bfa">internal/consensus</text>
+
+  <text x="1005" y="395" font-size="20" font-weight="800" fill="#f8fafc">Fencing</text>
+  <text x="1005" y="425" font-size="14" fill="#94a3b8">Monotonic epochs</text>
+  <text x="1005" y="450" font-size="14" fill="#94a3b8">Reject stale ownership</text>
+  <text x="1005" y="480" font-size="12" fill="#34d399">internal/fencing</text>
+
+  <!-- Storage -->
+  <rect x="350" y="548" width="900" height="195" rx="22" fill="#07111f" stroke="#0e7490" stroke-width="2"/>
+  <rect x="430" y="578" width="350" height="135" rx="16" fill="#09233a" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="820" y="578" width="350" height="135" rx="16" fill="#171b32" stroke="#a78bfa" stroke-width="2"/>
+  <text x="435" y="565" font-size="11" letter-spacing="2" fill="#22d3ee">DURABLE FOUNDATION</text>
+
+  <text x="460" y="620" font-size="21" font-weight="800" fill="#f8fafc">Disk-backed WAL</text>
+  <text x="460" y="648" font-size="14" fill="#94a3b8">Records • checksums</text>
+  <text x="460" y="673" font-size="14" fill="#94a3b8">Incomplete-tail recovery</text>
+  <text x="460" y="700" font-size="12" fill="#38bdf8">internal/wal/disk_wal.go</text>
+
+  <text x="850" y="620" font-size="21" font-weight="800" fill="#f8fafc">Epoch / Fencing</text>
+  <text x="850" y="648" font-size="14" fill="#94a3b8">Monotonic epoch primitive</text>
+  <text x="850" y="673" font-size="14" fill="#94a3b8">Newer accepted • older rejected</text>
+  <text x="850" y="700" font-size="12" fill="#a78bfa">internal/fencing/epoch.go</text>
+
+  <!-- Verification -->
+  <rect x="260" y="770" width="1080" height="130" rx="20" fill="#08131d" stroke="#34d399" stroke-width="2"/>
+  <g>
+    <rect x="300" y="805" width="190" height="58" rx="12" fill="#0b241d" stroke="#34d399"/>
+    <text x="345" y="841" font-size="18" font-weight="800" fill="#d1fae5">gofmt</text>
+    <rect x="520" y="805" width="190" height="58" rx="12" fill="#0b2030" stroke="#38bdf8"/>
+    <text x="576" y="841" font-size="18" font-weight="800" fill="#dbeafe">go vet</text>
+    <rect x="740" y="805" width="190" height="58" rx="12" fill="#181536" stroke="#a78bfa"/>
+    <text x="795" y="841" font-size="18" font-weight="800" fill="#ede9fe">go test</text>
+    <rect x="960" y="805" width="190" height="58" rx="12" fill="#10251f" stroke="#22c55e"/>
+    <text x="1015" y="841" font-size="18" font-weight="800" fill="#dcfce7">go build</text>
+  </g>
+
+  <!-- arrows / relationships -->
+  <g fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowBlue)">
+    <path d="M590 218H1000"/>
+    <path d="M1175 290V330"/>
+    <path d="M425 290V330"/>
+    <path d="M800 535V578"/>
+    <path d="M950 535V578"/>
+    <path d="M800 743V770"/>
+  </g>
+  <g font-size="12" fill="#64748b">
+    <text x="744" y="211">local control</text>
+    <text x="1185" y="314">serves</text>
+    <text x="438" y="314">drives</text>
+    <text x="812" y="558">persists</text>
+    <text x="966" y="558">guards</text>
+    <text x="814" y="763">verified by</text>
+  </g>
+
+  <!-- legend -->
+  <g transform="translate(80 910)" font-size="12" fill="#64748b">
+    <circle cx="8" cy="0" r="5" fill="#22d3ee"/><text x="20" y="4">interface</text>
+    <circle cx="105" cy="0" r="5" fill="#818cf8"/><text x="117" y="4">core logic</text>
+    <circle cx="210" cy="0" r="5" fill="#34d399"/><text x="222" y="4">safety / verification</text>
+  </g>
+</g>
+</svg>
