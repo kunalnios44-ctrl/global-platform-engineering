@@ -129,3 +129,51 @@ func TestWALConcurrentAppend(t *testing.T) {
 		t.Fatalf("expected %d records, got %d", writers, len(records))
 	}
 }
+
+func TestWALRejectsChecksumCorruption(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "corrupt.wal")
+	w, err := Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := w.Append([]byte("integrity")); err != nil {
+		t.Fatal(err)
+	}
+	if err := w.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	file, err := os.OpenFile(path, os.O_RDWR, 0o600)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := file.WriteAt([]byte("X"), headerSize); err != nil {
+		_ = file.Close()
+		t.Fatal(err)
+	}
+	if err := file.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	w, err = Open(path)
+	if err == nil {
+		_ = w.Close()
+		t.Fatal("Open() accepted a checksum-corrupt record")
+	}
+	if !errors.Is(err, ErrCorruptRecord) {
+		t.Fatalf("Open() error = %v, want %v", err, ErrCorruptRecord)
+	}
+}
+
+func TestWALRejectsOversizedRecord(t *testing.T) {
+	w, err := Open(filepath.Join(t.TempDir(), "large.wal"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer w.Close()
+
+	data := make([]byte, maxRecordSize+1)
+	if err := w.Append(data); !errors.Is(err, ErrRecordTooLarge) {
+		t.Fatalf("Append() error = %v, want %v", err, ErrRecordTooLarge)
+	}
+}
