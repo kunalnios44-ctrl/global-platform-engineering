@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"time"
 
-	"github.com/kunalnios44-ctrl/zephyr-mesh/internal/lease"
+	"github.com/kunalnios44-ctrl/svarga-mesh-core/internal/lease"
 )
 
 var sha256Regex = regexp.MustCompile(`^[a-fA-F0-9]{64}$`)
