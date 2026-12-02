@@ -1,107 +1,88 @@
 # Svarga Mesh Core
 
-Svarga Mesh Core is an evolving Go implementation of a small, auditable distributed-systems control plane. The project focuses on the foundations required by a reliable cluster: durable logs, persistent consensus metadata, term and vote state, fencing epochs, deterministic state transitions, and an operational daemon/CLI boundary.
+Svarga Mesh Core is a Go project implementing foundational components for a distributed control plane. The current codebase contains a local append-only WAL, consensus state and metadata primitives, an epoch guard, a deterministic state machine, a diagnostic daemon, and a small CLI.
 
-> **Project status:** foundational implementation / active engineering. This repository is not yet a production-ready consensus system. Network replication, leader election timers, quorum commit, snapshots, membership changes, and end-to-end multi-node fault testing remain planned work.
+**Status:** early implementation. This is not a complete Raft implementation or a production-ready distributed system. Peer replication, elections, quorum commit, snapshots, membership changes, and multi-node fault testing are not implemented yet.
 
-## Architecture
-
-```text
-                  Operators / Automation
-                           |
-                      svargactl
-                           |
-                    HTTP management API
-                           |
-                       svargad
-                           |
-             +-------------+-------------+
-             |             |             |
-         Consensus      State         Fencing
-        (Raft core)    Machine        Epoch guard
-             |             |             |
-        Metadata       Deterministic   Stale-writer
-          Store          replay          rejection
-             |
-       Durable WAL
-    (framed + CRC32 + fsync)
-             |
-        Local storage
-```
-
-### Current components
-
-| Component | Responsibility | Current evidence |
-|---|---|---|
-| `internal/wal` | Append-only framed records, CRC32 validation, fsync, torn-tail recovery | Unit tests for reopen, recovery, concurrent append |
-| `internal/consensus` | Raft role/term transitions and persistent term/vote metadata | Unit tests for role transitions and metadata persistence |
-| `internal/fencing` | Monotonic epoch advancement and stale-epoch rejection | Unit tests including concurrent advancement |
-| `internal/statemachine` | Explicit state transitions and deterministic event replay | Transition and replay tests |
-| `cmd/svargad` | HTTP health/readiness/version endpoints and graceful shutdown | HTTP handler tests |
-| `cmd/svargactl` | Operator-facing version and local status commands | CLI package tests |
-| `.github/workflows/verify.yml` | Formatting, vet, tests, and build verification | GitHub Actions |
-
-## Repository layout
+## Repository structure
 
 ```text
 cmd/
-  svargad/             # daemon entry point and health endpoints
-  svargactl/           # operator CLI
+  svargad/             # HTTP health/version endpoints and process lifecycle
+  svargactl/           # local CLI
 internal/
-  consensus/           # Raft state and durable metadata
-  fencing/              # epoch-based stale-writer guard
-  statemachine/         # deterministic state machine
-  wal/                  # checksummed append-only log
+  consensus/           # Raft role/term state and persistent metadata
+  fencing/              # in-memory monotonic epoch guard
+  statemachine/         # deterministic state transitions
+  wal/                  # checksummed local append-only log
 docs/
-  ARCHITECTURE.md       # architecture boundaries and roadmap
+  ARCHITECTURE.md
 .github/workflows/
-  verify.yml            # CI verification
+  verify.yml
 ```
 
-## Quick start
+## Current components
 
-Requires Go 1.26 or newer.
+| Package | Implemented responsibility |
+|---|---|
+| `internal/wal` | Framed records, CRC32 validation, append sync, torn-tail recovery |
+| `internal/consensus` | In-memory role/term transitions and atomic metadata-file replacement |
+| `internal/fencing` | In-memory monotonic epoch advancement and stale-epoch checks |
+| `internal/statemachine` | Start/stop transitions and deterministic event replay |
+| `cmd/svargad` | `/healthz` and `/version`; graceful process shutdown |
+| `cmd/svargactl` | `version`, `status`, and `help` |
 
-```bash
+The CLI status command is local-only; it does not query a running daemon or report cluster state. The daemon's health endpoint reports process health only, not Raft quorum or application readiness.
+
+## Requirements
+
+- Go 1.26.4 or newer
+- Android/Termux or Linux environment with Go supported for the target architecture
+
+## Build and test
+
+Run from the repository root:
+
+```sh
+gofmt -w $(find . -name '*.go' -type f)
 go test ./...
 go vet ./...
 go build ./...
-go run ./cmd/svargactl version
-go run ./cmd/svargactl status
-SVARGA_HTTP_ADDR=127.0.0.1:8080 go run ./cmd/svargad
 ```
 
-In another terminal:
+Run the CLI:
 
-```bash
+```sh
+go run ./cmd/svargactl version
+go run ./cmd/svargactl status
+```
+
+Run the daemon (binds to localhost by default):
+
+```sh
+go run ./cmd/svargad
 curl -fsS http://127.0.0.1:8080/healthz
-curl -fsS http://127.0.0.1:8080/readyz
 curl -fsS http://127.0.0.1:8080/version
 ```
 
-## Engineering principles
+Set `SVARGA_HTTP_ADDR` to change the listen address.
 
-- **Fail closed:** malformed or stale state must not be silently accepted.
-- **Durability before acknowledgement:** WAL append is synced before success is returned.
-- **Deterministic replay:** the same initial state and event sequence produce the same result.
-- **Concurrency safety:** shared mutable state is guarded and tested.
-- **Small interfaces:** keep storage, consensus, state-machine, and transport concerns separate.
-- **Evidence over claims:** CI and tests define what is verified; planned capabilities are labelled as planned.
+## Engineering constraints
 
-## Verification
+- WAL records are length-prefixed and protected by CRC32.
+- Appends call `fsync` before returning success.
+- Incomplete trailing WAL records are truncated during recovery; checksum mismatches and oversized records are reported as corruption.
+- The fencing guard is process-local and is not a distributed lock.
+- Consensus state is a foundation only; it does not yet perform elections or log replication.
+- CI runs formatting checks, `go vet`, `go test`, and `go build`.
 
-The CI workflow runs `gofmt` validation, `go vet ./...`, `go test ./...`, and `go build ./...` on pushes and pull requests to `main`.
+## Next implementation steps
 
-## Roadmap
+1. Persist term and vote changes as part of the consensus state transition path.
+2. Define and test Raft RequestVote and AppendEntries message handling.
+3. Add election timeouts, heartbeats, quorum tracking, and leader step-down.
+4. Replicate log entries and apply only committed entries to the state machine.
+5. Add snapshots, restart integration tests, and multi-node failure tests.
+6. Add authenticated peer transport and operational metrics.
 
-1. Define transport interfaces and versioned request/response types.
-2. Implement RequestVote and AppendEntries validation and handlers.
-3. Add election deadlines, heartbeats, quorum tracking, and leader step-down.
-4. Connect committed log entries to deterministic state-machine application.
-5. Add snapshotting, log compaction, and crash-recovery integration tests.
-6. Add authenticated peer transport, membership changes, and chaos/fault tests.
-7. Publish operational configuration, metrics, tracing, and deployment manifests.
-
-## License
-
-No license has been declared yet. Until a license is added, all rights are reserved by the copyright holder.
+Do not use this project as the sole authority for critical distributed writes until the protocol, storage recovery, security, and multi-node safety properties have been implemented and tested.
