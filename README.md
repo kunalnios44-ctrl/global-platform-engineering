@@ -8,6 +8,14 @@
   <strong>Go • WAL • Fencing • State Machine • Consensus State • Daemon • CLI</strong>
 </p>
 
+## Architecture
+
+<p align="center">
+  <img src="./assets/svarga-mesh-architecture.svg" width="100%" alt="Svarga Mesh Core architecture diagram">
+</p>
+
+> **Diagram scope:** this is a repository-grounded architecture view. It shows the components that currently exist in the codebase; it does not imply a completed Raft cluster, peer replication layer, quorum commit, or production-ready distributed database.
+
 <p align="center">
   <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions/workflows/verify.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/kunalnios44-ctrl/svarga-mesh-core/verify.yml?branch=main&style=for-the-badge&label=VERIFY" alt="Verify">
