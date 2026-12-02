@@ -1,11 +1,28 @@
 # Svarga Mesh Core
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&height=220&color=0:020617,50:123B65,100:0E7490&text=SVARGA%20MESH%20CORE&fontSize=42&fontColor=FFFFFF&fontAlignY=40&desc=GO%20%7C%20DISTRIBUTED%20SYSTEMS%20%7C%20STORAGE%20%7C%20CONSENSUS%20FOUNDATIONS&descAlignY=63&descSize=13" width="100%" alt="Svarga Mesh Core">
+  <img src="./assets/svarga-mesh-banner.svg" width="100%" alt="Svarga Mesh Core premium banner">
 </p>
 
 <p align="center">
-  <strong>Go • WAL • Fencing • State Machine • Consensus State • Daemon • CLI</strong>
+  <strong>Go • Distributed Systems • Reliable Storage • Consensus Foundations</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Go-1.26%2B-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go 1.26+">
+  <img src="https://img.shields.io/badge/WAL-Durable%20Storage-06B6D4?style=for-the-badge" alt="WAL">
+  <img src="https://img.shields.io/badge/Fencing-Epoch%20Safety-8B5CF6?style=for-the-badge" alt="Fencing">
+  <img src="https://img.shields.io/badge/State%20Machine-Deterministic-10B981?style=for-the-badge" alt="State Machine">
+  <img src="https://img.shields.io/badge/Consensus-Foundations-3B82F6?style=for-the-badge" alt="Consensus foundations">
+</p>
+
+<p align="center">
+  <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions/workflows/verify.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/kunalnios44-ctrl/svarga-mesh-core/verify.yml?branch=main&style=for-the-badge&label=VERIFY" alt="Verify">
+  </a>
+  <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/commits/main">
+    <img src="https://img.shields.io/github/last-commit/kunalnios44-ctrl/svarga-mesh-core?style=for-the-badge" alt="Last commit">
+  </a>
 </p>
 
 ## Architecture
