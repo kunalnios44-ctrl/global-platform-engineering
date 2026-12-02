@@ -2,15 +2,16 @@ package main
 
 import (
 	"fmt"
+	"io"
 	"os"
 )
 
 const version = "0.1.0"
 
-func run(args []string, stdout, stderr *os.File) int {
+func run(args []string, stdout, stderr io.Writer) int {
 	if len(args) == 0 {
 		fmt.Fprintln(stdout, "Svarga Mesh Control CLI")
-		fmt.Fprintln(stdout, "Usage: svargactl [version|status]")
+		fmt.Fprintln(stdout, "Usage: svargactl [version|status|help]")
 		return 0
 	}
 
@@ -20,9 +21,7 @@ func run(args []string, stdout, stderr *os.File) int {
 		return 0
 	case "status":
 		fmt.Fprintln(stdout, "Svarga Mesh Core")
-		fmt.Fprintln(stdout, "Control plane: not queried (local CLI mode)")
-		fmt.Fprintln(stdout, "Consensus: foundational state module")
-		fmt.Fprintln(stdout, "WAL: local durable log module")
+		fmt.Fprintln(stdout, "Control plane: not connected")
 		return 0
 	case "help", "-h", "--help":
 		fmt.Fprintln(stdout, "Usage: svargactl [version|status|help]")
