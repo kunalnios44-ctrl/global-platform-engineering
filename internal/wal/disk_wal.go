@@ -11,14 +11,14 @@ import (
 )
 
 var (
-	ErrCorruptRecord = errors.New("wal: corrupt record")
-	ErrClosed        = errors.New("wal: closed")
+	ErrCorruptRecord  = errors.New("wal: corrupt record")
+	ErrClosed         = errors.New("wal: closed")
 	ErrRecordTooLarge = errors.New("wal: record exceeds maximum size")
 )
 
 const (
-	headerSize     = 8
-	maxRecordSize  = 64 << 20
+	headerSize    = 8
+	maxRecordSize = 64 << 20
 )
 
 type DiskWAL struct {
