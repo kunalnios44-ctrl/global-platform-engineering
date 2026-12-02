@@ -30,9 +30,6 @@ func newHandler() http.Handler {
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, _ *http.Request) {
 		write(w, http.StatusOK, response{Status: "ok", Service: "svargad"})
 	})
-	mux.HandleFunc("/readyz", func(w http.ResponseWriter, _ *http.Request) {
-		write(w, http.StatusOK, response{Status: "ready", Service: "svargad"})
-	})
 	mux.HandleFunc("/version", func(w http.ResponseWriter, _ *http.Request) {
 		write(w, http.StatusOK, response{Status: "ok", Service: "svargad", Version: version})
 	})
