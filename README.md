@@ -1,363 +1,375 @@
-
-<!-- ===================================================== -->
-<!-- ENTERPRISE PLATFORM MESH | ENGINEERING PORTFOLIO       -->
-<!-- ===================================================== -->
+<!-- ========================================================= -->
+<!-- SVARGA MESH CORE | DISTRIBUTED SYSTEMS ENGINEERING        -->
+<!-- ========================================================= -->
 
 <p align="center">
   <img
-    src="https://capsule-render.vercel.app/api?type=rect&height=230&color=0:020617,35:123B65,70:075985,100:0891B2&text=ENTERPRISE%20PLATFORM%20MESH&fontSize=36&fontColor=FFFFFF&fontAlignY=40&desc=CLOUD%20PLATFORM%20ENGINEERING%20%7C%20DEVSECOPS%20%7C%20ZERO%20TRUST&descAlignY=63&descSize=13&animation=fadeIn"
+    src="https://capsule-render.vercel.app/api?type=rect&height=240&color=0:020617,35:0F172A,70:123B65,100:0E7490&text=SVARGA%20MESH%20CORE&fontSize=42&fontColor=FFFFFF&fontAlignY=40&desc=DISTRIBUTED%20SYSTEMS%20%7C%20RELIABLE%20STORAGE%20%7C%20CONSENSUS%20FOUNDATIONS&descAlignY=63&descSize=13&animation=fadeIn"
     width="100%"
-    alt="Enterprise Platform Mesh engineering banner"
+    alt="Svarga Mesh Core engineering banner"
   />
 </p>
 
-<h1 align="center">Enterprise Platform Mesh</h1>
+<h1 align="center">Svarga Mesh Core</h1>
 
 <p align="center">
-  <strong>Cloud Infrastructure • Platform Engineering • DevSecOps • Cloud Security</strong>
+  <strong>Go • Distributed Systems • WAL • Fencing • State Machines • Daemon • CLI • Verification</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/actions/workflows/verify.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/kunalnios44-ctrl/enterprise-platform-mesh/verify.yml?branch=main&style=for-the-badge&label=VERIFY%20CI" alt="Verify CI status">
+  <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions/workflows/verify.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/kunalnios44-ctrl/svarga-mesh-core/verify.yml?branch=main&style=for-the-badge&label=VERIFY%20CI" alt="Verify CI">
   </a>
-  <a href="https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/commits/main">
-    <img src="https://img.shields.io/github/last-commit/kunalnios44-ctrl/enterprise-platform-mesh?style=for-the-badge" alt="Last commit">
+  <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/commits/main">
+    <img src="https://img.shields.io/github/last-commit/kunalnios44-ctrl/svarga-mesh-core?style=for-the-badge" alt="Last commit">
   </a>
-  <a href="https://github.com/kunalnios44-ctrl/enterprise-platform-mesh">
-    <img src="https://img.shields.io/github/repo-size/kunalnios44-ctrl/enterprise-platform-mesh?style=for-the-badge" alt="Repository size">
+  <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core">
+    <img src="https://img.shields.io/badge/Go-1.26%2B-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go">
   </a>
-  <a href="https://github.com/kunalnios44-ctrl/enterprise-platform-mesh">
-    <img src="https://img.shields.io/badge/PROJECT-OPEN%20SOURCE-16A34A?style=for-the-badge" alt="Open source">
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/actions">
-    <img src="https://img.shields.io/badge/LIVE-CI%2FCD%20EVIDENCE-2563EB?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI CD evidence">
-  </a>
-  <a href="https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/tree/main/docs">
-    <img src="https://img.shields.io/badge/ARCHITECTURE-19%20ADRs-7C3AED?style=for-the-badge" alt="Architecture decisions">
-  </a>
-  <a href="https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/tree/main/infra">
-    <img src="https://img.shields.io/badge/IaC-TERRAFORM-7C3AED?style=for-the-badge&logo=terraform&logoColor=white" alt="Terraform">
+  <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/docs/PROOF_OF_WORK.md">
+    <img src="https://img.shields.io/badge/PROOF-OF%20WORK-7C3AED?style=for-the-badge" alt="Proof of Work">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/kunalnios44-ctrl/enterprise-platform-mesh">Repository</a> •
-  <a href="https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/actions">Live CI/CD</a> •
-  <a href="https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/tree/main/docs">Architecture</a> •
-  <a href="https://github.com/kunalnios44-ctrl">GitHub Profile</a>
+  <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core">Repository</a> •
+  <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions">Live CI</a> •
+  <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/tree/main/docs">Architecture & ADRs</a> •
+  <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/docs/PROOF_OF_WORK.md">Proof of Work</a>
 </p>
-
-<div align="center">
-
-### TWO-REPOSITORY ENGINEERING PORTFOLIO
-
-| Repository | Focus |
-|---|---|
-| **Enterprise Platform Mesh** | Cloud Infrastructure • Platform Engineering • DevSecOps |
-| **Svarga Mesh Core** | Go • Distributed Systems • WAL • Consensus Foundations |
-
-[Enterprise Platform Mesh](https://github.com/kunalnios44-ctrl/enterprise-platform-mesh) &nbsp;•&nbsp; [Svarga Mesh Core](https://github.com/kunalnios44-ctrl/svarga-mesh-core)
-
-</div>
 
 ---
 
+## 01. What is Svarga Mesh Core?
 
-## 01. Svarga Mesh Core — Verified Proof of Work
+**Svarga Mesh Core** is a Go systems-engineering project focused on the foundations required to build reliable distributed systems.
 
-[![Svarga Mesh Core](https://img.shields.io/badge/Svarga%20Mesh%20Core-Go%201.26%2B-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://github.com/kunalnios44-ctrl/svarga-mesh-core)
-[![Verification](https://img.shields.io/github/actions/workflow/status/kunalnios44-ctrl/svarga-mesh-core/verify.yml?branch=main&style=for-the-badge&label=verification)](https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions/workflows/verify.yml)
-[![Proof of Work](https://img.shields.io/badge/Proof%20of%20Work-Inspect-6f42c1?style=for-the-badge)](https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/docs/PROOF_OF_WORK.md)
+The current implementation concentrates on the pieces that can be implemented, tested, and inspected independently:
 
-**What it is:** a Go systems-engineering project for building reliable distributed-system foundations.
+- Durable write-ahead logging (WAL)
+- Monotonic fencing / epoch protection
+- Consensus state foundations
+- Deterministic state-machine transitions
+- Local daemon and health/version endpoints
+- Operator CLI
+- Unit tests and race-aware verification where the platform supports it
+- Automated Go formatting, vet, test, and build verification through GitHub Actions
 
-**What it demonstrates:** durable storage, consensus state, fencing, deterministic state transitions, a local daemon, a CLI, automated tests, and GitHub Actions verification.
+This repository is intentionally documented around **what is implemented today**, not around features that have not been built yet.
 
-### What each part actually does
+---
 
-| Component | What it does | Why it matters |
+## 02. Engineering Architecture
+
+```text
+                    ┌──────────────────────────┐
+                    │      svargactl CLI       │
+                    │ version / status / help  │
+                    └────────────┬─────────────┘
+                                 │
+                                 ▼
+                    ┌──────────────────────────┐
+                    │      Svarga Daemon       │
+                    │   healthz / version      │
+                    └────────────┬─────────────┘
+                                 │
+             ┌───────────────────┼───────────────────┐
+             ▼                   ▼                   ▼
+      ┌─────────────┐     ┌─────────────┐     ┌──────────────┐
+      │     WAL     │     │  Fencing /  │     │ State Machine│
+      │ durable log │     │ epoch guard │     │ deterministic│
+      └──────┬──────┘     └──────┬──────┘     └──────┬───────┘
+             │                   │                   │
+             └───────────────────┼───────────────────┘
+                                 ▼
+                    ┌──────────────────────────┐
+                    │ Consensus State / Future │
+                    │ distributed replication  │
+                    └──────────────────────────┘
+```
+
+The design keeps the current foundations explicit so that future replication, elections, quorum handling, and multi-node behaviour can be added without pretending they already exist.
+
+---
+
+## 03. Core Components
+
+| Component | Current implementation | Engineering purpose |
 |---|---|---|
-| **WAL** | Writes durable, checksummed records and recovers an incomplete tail after interruption | Protects persisted state from silent corruption and partial writes |
-| **Consensus foundation** | Tracks node role/term state and controlled transitions | Provides the state-management foundation needed before distributed consensus can be built |
-| **Fencing** | Uses monotonic epochs and rejects stale epochs | Helps prevent an older operation from acting after a newer owner/state has taken over |
-| **State machine** | Applies deterministic transitions and supports event replay | Makes state changes predictable and testable |
-| **Daemon** | Exposes local /healthz and /version endpoints and shuts down gracefully | Gives the system a small operational control surface |
-| **CLI** | Provides version, status, and help commands | Gives an operator a simple local way to inspect the project |
-| **CI verification** | Runs formatting, vet, tests, and build checks | Turns the implementation into inspectable, repeatable evidence |
+| **WAL** | Durable records, checksums, recovery of an incomplete tail | Protect persisted state from partial writes and corruption |
+| **Fencing** | Monotonic epochs with stale-epoch rejection | Prevent older ownership/state from acting after a newer epoch |
+| **Consensus foundation** | Node role/term state and controlled transitions | Establishes state-management primitives before full consensus |
+| **State machine** | Deterministic transitions and replay-oriented behaviour | Keeps state changes predictable and testable |
+| **Daemon** | Local `/healthz` and `/version` endpoints, graceful shutdown | Provides an operational control surface |
+| **CLI** | `version`, `status`, and `help` commands | Gives an operator a simple local interface |
+| **Verification** | `gofmt`, `go vet`, tests, build and GitHub Actions | Produces repeatable engineering evidence |
 
-### Proof you can inspect
+---
 
-**Source:** [WAL](https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/internal/wal/disk_wal.go) · [Fencing](https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/internal/fencing/epoch.go) · [Daemon](https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/cmd/svargad/main.go) · [CLI](https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/cmd/svargactl/main.go)
+## 04. Source Map
 
-**Engineering record:** [Architecture](https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/docs/ARCHITECTURE.md) · [Live Proof of Work](https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/docs/PROOF_OF_WORK.md) · [Git history](https://github.com/kunalnios44-ctrl/svarga-mesh-core/commits/main) · [Live Actions](https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions)
+```text
+svarga-mesh-core/
+├── cmd/
+│   ├── svargad/              # Svarga daemon
+│   └── svargactl/            # Operator CLI
+├── internal/
+│   ├── fencing/              # Epoch / fencing primitives
+│   ├── state/                # Deterministic state-machine logic
+│   └── wal/                  # Disk-backed write-ahead log
+├── docs/
+│   ├── ARCHITECTURE.md       # Architecture notes
+│   └── PROOF_OF_WORK.md      # Verification and engineering record
+├── .github/workflows/
+│   └── verify.yml            # Automated Go verification
+├── go.mod
+└── README.md
+```
 
-### Verification
+The repository may grow as additional distributed-systems foundations are implemented. The README should describe the repository that actually exists on `main`.
 
-~~~bash
+---
+
+## 05. WAL — Durable Storage Foundation
+
+The WAL is the persistence foundation of the project.
+
+Current engineering concerns include:
+
+- Durable record writes
+- Checksummed records
+- Sequential log handling
+- Detection and recovery of an incomplete tail
+- Explicit error handling around persisted state
+
+The important engineering property is that recovery behaviour is implemented and testable rather than being described only as an architecture concept.
+
+**Source:**  
+[internal/wal/disk_wal.go](https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/internal/wal/disk_wal.go)
+
+---
+
+## 06. Fencing — Stale-Operation Protection
+
+The fencing layer uses **monotonic epochs** to distinguish current ownership/state from stale operations.
+
+The core rule is simple:
+
+```text
+newer epoch  → accepted
+older epoch  → rejected
+```
+
+This is a foundational distributed-systems safety primitive because an old actor must not continue operating after a newer owner/state has taken control.
+
+**Source:**  
+[internal/fencing/epoch.go](https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/internal/fencing/epoch.go)
+
+---
+
+## 07. Consensus Foundations
+
+Svarga currently contains **consensus-state foundations**, not a finished Raft implementation.
+
+The repository tracks the state needed to reason about roles and terms and provides controlled transitions that can later support a real multi-node consensus protocol.
+
+### Explicitly not claimed yet
+
+- ❌ Complete Raft cluster
+- ❌ Leader election across multiple live nodes
+- ❌ Quorum commit
+- ❌ Peer replication
+- ❌ Snapshot installation
+- ❌ Dynamic membership changes
+- ❌ Authenticated peer transport
+- ❌ Production-grade multi-node fault testing
+
+Those are future engineering stages, not current features.
+
+---
+
+## 08. State Machine
+
+The state-machine layer is designed around deterministic transitions.
+
+That gives the project a clean separation between:
+
+```text
+input/event
+    ↓
+deterministic transition
+    ↓
+new state
+    ↓
+replay / verification
+```
+
+Deterministic state transitions are important because distributed systems must be able to reproduce and verify state changes consistently.
+
+---
+
+## 09. Daemon & CLI
+
+### Svarga Daemon
+
+The daemon provides a small local operational surface:
+
+- `/healthz`
+- `/version`
+- Graceful shutdown behaviour
+
+**Source:**  
+[cmd/svargad/main.go](https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/cmd/svargad/main.go)
+
+### Svarga CLI
+
+The CLI provides operator-facing commands for inspecting the local implementation:
+
+```text
+svargactl version
+svargactl status
+svargactl help
+```
+
+**Source:**  
+[cmd/svargactl/main.go](https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/cmd/svargactl/main.go)
+
+---
+
+## 10. Verification & CI
+
+The repository uses automated verification rather than relying only on README claims.
+
+### Local verification
+
+```bash
 gofmt -w $(find . -name '*.go' -type f)
 go test -count=1 ./...
 go vet ./...
 go build ./...
-~~~
+```
 
-These checks are also defined in the repository's GitHub Actions workflow.
+### GitHub Actions
 
-### Honest scope
+The main verification workflow checks the Go implementation through automated formatting, static analysis, tests, and build verification.
 
-This is **early distributed-systems infrastructure work, not a completed Raft cluster and not production-ready**. Peer replication, leader elections, quorum commit, snapshots, membership changes, authenticated peer transport, and multi-node fault testing remain future work.
+**Live CI:**  
+https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions
 
-Development was carried out through the Android/Termux workflow documented in the Svarga repository. AI assistance is disclosed in the project's Proof of Work document; the source, Git history, tests, and CI runs are the inspectable evidence.
+**Workflow:**  
+https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions/workflows/verify.yml
 
-**Repository:** https://github.com/kunalnios44-ctrl/svarga-mesh-core · **Proof:** https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/docs/PROOF_OF_WORK.md
+A green workflow run is evidence that the configured checks passed for that specific run. The workflow logs remain the source of truth.
 
 ---
 
-Enterprise Platform Mesh is the **main cloud/platform engineering project**. It connects infrastructure, Kubernetes, security controls, CI/CD, observability, resilience, and an application workload into one repository so the engineering work can be inspected from source code through automated verification.
+## 11. Proof of Work
 
-### What this project actually does
+This project keeps a dedicated engineering record so the implementation can be inspected instead of relying on portfolio language.
 
-| Area | What happens | Why it matters |
-|---|---|---|
-| **Platform Guardrails** | Go policy logic checks platform rules and Kubernetes-related controls | Stops unsafe or non-compliant changes before they become runtime problems |
-| **Kubernetes Security** | Admission controls, TLS, ServiceAccount, namespace, OIDC and RBAC guardrails validate workloads and access | Adds security checks at the cluster/control-plane boundary |
-| **Zero Trust CI/CD** | CI gates verify security conditions, dependencies and artifacts before delivery | Makes security part of the delivery path instead of a manual afterthought |
-| **Container Signing & Supply Chain** | Builds can be checked for artifact integrity and attestations | Helps establish that the artifact being delivered is the artifact that was verified |
-| **eBPF / Traffic Control** | Linux TC code inspects controlled traffic conditions and applies defined resilience rules | Provides low-level network-resilience testing evidence |
-| **Go Platform Agent** | Connects platform policy/control logic with runtime operations | Provides a small control-plane component for platform enforcement |
-| **Terraform / IaC** | Infrastructure is represented as code and validated through the repository workflow | Makes infrastructure reviewable, repeatable and testable |
-| **Observability** | OpenTelemetry feeds telemetry toward Prometheus/Grafana | Makes system behaviour visible for operations and SRE checks |
-| **SLO / Recovery** | SLO checks, backup verification and DR validation test operational expectations | Shows that reliability includes recovery, not only deployment |
-| **Payment Core** | FastAPI workload uses API-key auth, EU-region restrictions, IBAN validation, idempotency and security tests | Demonstrates how platform/security controls protect a realistic application workload |
+### Evidence
 
-### How the pieces work together
+- **Source code:** implementation is directly visible in the repository
+- **Git history:** incremental development can be inspected through commits
+- **Tests:** behaviour is exercised through Go tests
+- **CI:** automated verification is visible through GitHub Actions
+- **Architecture:** design decisions are documented
+- **Proof of Work:** development and verification context is recorded
 
-~~~text
-Developer change
-      ↓
-GitHub Actions
-      ↓
-Build + Tests + Security Checks
-      ↓
-Policy / Zero-Trust Gates
-      ↓
-Artifact Integrity / Signing
-      ↓
-Kubernetes + Platform Controls
-      ↓
-Application Workload
-      ↓
-OpenTelemetry → Prometheus → Grafana
-      ↓
-SLO / Backup / DR Verification
-~~~
+**Proof of Work:**  
+[docs/PROOF_OF_WORK.md](https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/docs/PROOF_OF_WORK.md)
 
-The important part is the **working chain**: code is changed → checks run → security/policy controls verify it → the workload is controlled → telemetry is produced → reliability and recovery are checked.
+**Architecture:**  
+[docs/ARCHITECTURE.md](https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/docs/ARCHITECTURE.md)
 
-## 02. Live Engineering Evidence
+**Git history:**  
+https://github.com/kunalnios44-ctrl/svarga-mesh-core/commits/main
 
-The repository contains direct inspection points rather than only architecture descriptions.
+---
 
-| Evidence | Open it to see |
+## 12. Engineering Principles
+
+Svarga Mesh Core follows a practical systems-engineering loop:
+
+```text
+Design
+  ↓
+Implement
+  ↓
+Test
+  ↓
+Verify
+  ↓
+Inspect
+  ↓
+Extend
+```
+
+The project prioritizes:
+
+- Correctness before feature count
+- Explicit failure handling
+- Deterministic behaviour
+- Durable state
+- Stale-operation protection
+- Repeatable verification
+- Honest scope boundaries
+- Evidence that can be inspected directly in Git
+
+---
+
+## 13. Current Status
+
+**Status: Active engineering / distributed-systems foundation**
+
+The repository is being developed incrementally from local, testable primitives toward stronger distributed behaviour.
+
+The current milestone is intentionally **below full distributed consensus**. The next major engineering stages are expected to build on the existing WAL, fencing, state, daemon, and verification foundations.
+
+> **This README describes the current Svarga Mesh Core repository. Enterprise Platform Mesh is a separate project and is not presented as part of this repository's implementation.**
+
+---
+
+## 14. Related Engineering Project
+
+For cloud/platform engineering work, see the separate repository:
+
+**Enterprise Platform Mesh**  
+Cloud Infrastructure • Platform Engineering • DevSecOps • Cloud Security
+
+https://github.com/kunalnios44-ctrl/enterprise-platform-mesh
+
+The two repositories are intentionally separate:
+
+| Repository | Primary focus |
 |---|---|
-| [Source repository](https://github.com/kunalnios44-ctrl/enterprise-platform-mesh) | The actual implementation |
-| [GitHub Actions](https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/actions) | Workflow runs and their logs |
-| [verify.yml](https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/actions/workflows/verify.yml) | Main Go verification workflow |
-| [Commit history](https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/commits/main) | Incremental engineering history |
-| [Platform Guardrails](https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/tree/main/platform-guardrail) | Policy engine and guardrail implementation |
-| [Payment Core](https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/tree/main/apps/payment-core) | FastAPI security-focused workload |
-| [Terraform / IaC](https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/tree/main/infra) | Infrastructure configuration |
-| [Security](https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/tree/main/security) | Zero Trust and supply-chain controls |
-| [eBPF](https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/tree/main/bpf) | Linux network-resilience implementation |
-| [Observability](https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/tree/main/observability) | Metrics and telemetry configuration |
-| [DR / Backup](https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/tree/main/dr-backup) | Recovery verification |
-| [19 ADRs](https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/tree/main/docs) | Engineering decisions tied to the implementation |
+| **Svarga Mesh Core** | Go • Distributed Systems • Storage • Fencing • Consensus Foundations |
+| **Enterprise Platform Mesh** | Cloud Infrastructure • Kubernetes • DevSecOps • Platform Security |
 
-## 03. Platform Architecture
+---
 
-The repository separates four practical concerns:
-
-- **Control:** policy engine, platform agent and Kubernetes controls.
-- **Security:** Zero Trust gates, identity/access rules and supply-chain checks.
-- **Workloads:** application and platform components running under those controls.
-- **Operations:** telemetry, SLO checks, backup and recovery verification.
-
-## 04. Core Engineering Components
-
-### 4.1 Platform Guardrails — platform-guardrail/
-
-**What it does:** evaluates platform rules and provides enforcement/verification logic.
-
-**Why it matters:** a platform should reject unsafe configurations instead of discovering the problem after deployment.
-
-Evidence includes the Go policy engine, policy tests, Terraform verification, SLO evaluation, drift controls and resilience verification.
-
-### 4.2 Kubernetes Security — deploy/
-
-**What it does:** defines admission and workload-level controls, including cert-manager TLS, ServiceAccount controls, namespace boundaries, OIDC/RBAC guardrails and validation.
-
-**Why it matters:** security controls are placed where Kubernetes workloads and access are actually admitted and managed.
-
-### 4.3 Zero Trust & Supply Chain — security/
-
-**What it does:** verifies security conditions in CI, checks dependencies, protects secrets/access patterns, and records artifact integrity/attestation controls.
-
-**Why it matters:** a secure application is not enough if the build and delivery path can introduce an unverified artifact.
-
-### 4.4 Linux eBPF Network Resilience — bpf/chaos_tc.c
-
-**What it does:** uses Linux Traffic Control/eBPF logic for controlled packet and TCP-policy testing.
-
-**Why it matters:** it provides low-level evidence that network behaviour can be tested and controlled instead of treating the network as an invisible dependency.
-
-### 4.5 Go Platform Agent — cmd/agent/
-
-**What it does:** provides a Go-based runtime/control component for platform policy and resilience operations.
-
-**Why it matters:** it connects platform policy decisions with an executable control-plane component.
-
-### 4.6 Infrastructure as Code — infra/
-
-**What it does:** stores Terraform/HCL infrastructure configuration and related validation.
-
-**Why it matters:** infrastructure becomes reviewable in Git, repeatable, and subject to the same verification process as application code.
-
-### 4.7 Observability & SRE — observability/
-
-**What it does:** collects and exposes telemetry using OpenTelemetry, Prometheus and Grafana, with SLO-related verification.
-
-**Why it matters:** engineers can see system behaviour and verify whether reliability objectives are being met.
-
-### 4.8 Backup & Disaster Recovery — dr-backup/
-
-**What it does:** verifies backup and recovery behaviour and checks recovery objectives.
-
-**Why it matters:** a backup is only useful if recovery can actually be verified.
-
-### 4.9 Payment Core Security — apps/payment-core/
-
-**What it does:** runs a FastAPI payment workload with API-key authentication, EU-region restrictions, IBAN Mod-97 validation, idempotency, concurrency tests, Bandit, pip-audit and a non-root Docker runtime with health checks.
-
-**Why it matters:** this gives the platform a concrete workload to protect and test rather than keeping the security controls purely theoretical.
-
-**Boundary:** this is an engineering prototype, not a production financial service.
-
-## 05. CI/CD & Automated Verification
-
-The workflows are the executable verification layer.
-
-| Workflow | What it checks |
-|---|---|
-| verify.yml | Go formatting, vet, tests and build |
-| ci-zero-trust-gate.yml | Zero Trust verification |
-| backup-dr-verification.yml | Backup/recovery checks |
-| Payment Core DevSecOps | Application security testing |
-| Container Signing / GitOps | Artifact integrity and delivery controls |
-| Multi-Cloud Observability | Observability verification |
-
-[**OPEN LIVE WORKFLOW RUNS →**](https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/actions)
-
-A green workflow run is evidence that the configured checks completed successfully for that run. The individual logs remain the source of truth.
-
-## 06. Technology Stack
+## 15. Project
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,go,c,linux,docker,kubernetes,terraform,aws,azure,githubactions,prometheus,grafana" alt="Technology stack icons">
-</p>
-
-| Technology | Used for |
-|---|---|
-| Python | FastAPI workload and automation/testing |
-| Go | Platform agent and policy engine |
-| C | eBPF network processing |
-| Linux | Runtime and networking |
-| Docker | Container packaging and runtime checks |
-| Kubernetes | Workload and platform controls |
-| Terraform | Infrastructure as Code |
-| AWS / Azure | Cloud infrastructure patterns |
-| GitHub Actions | Automated CI/CD verification |
-| Prometheus / Grafana | Metrics and operational visibility |
-| OpenTelemetry | Telemetry collection |
-
-## 07. Architecture Decision Records
-
-**ADR-001 through ADR-019**
-
-The ADRs record why important implementation decisions were made, including Zero Trust supply-chain security, DR/SLOs, artifact gates, secretless authentication, immutable artifacts, canary safety, least-privilege IAM/RBAC, drift handling, dependency hygiene, failure isolation, incident response and telemetry/auditability.
-
-[**EXPLORE ARCHITECTURE DECISIONS →**](https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/tree/main/docs)
-
-## 08. Repository Structure
-
-~~~text
-enterprise-platform-mesh/
-├── .github/workflows/      # Automated verification and delivery checks
-├── apps/payment-core/      # Security-focused application workload
-├── bpf/                    # Linux eBPF / TC resilience code
-├── cmd/agent/              # Go platform agent
-├── deploy/                 # Kubernetes security/runtime controls
-├── docs/                   # Architecture decisions
-├── dr-backup/              # Backup and recovery verification
-├── infra/                  # Terraform / infrastructure code
-├── internal/policy/        # Internal policy logic
-├── observability/          # Telemetry and monitoring
-├── platform-guardrail/     # Platform policy/guardrail system
-├── security/               # Zero Trust / supply-chain controls
-└── tools/                  # Engineering utilities
-~~~
-
-## 09. Engineering Principles
-
-This repository follows a simple practical loop:
-
-**Build → Test → Verify → Observe → Recover**
-
-The point is not to list technologies. The point is to show what each component does, how it is checked, and where the evidence lives.
-
-## 10. Current Development Status
-
-Enterprise Platform Mesh is an actively developed engineering project. Its implementation, tests, CI workflows, infrastructure configuration, security controls, observability setup and architecture records can be inspected directly in GitHub.
-
-**Scope:** repository evidence demonstrates implementation and automated verification. It does not by itself prove production readiness, regulatory compliance, production-scale resilience or real multi-region availability.
-
-## 11. Engineering Areas Demonstrated
-
-| Domain | Practical evidence |
-|---|---|
-| Platform Engineering | Go policy engine, agent and Kubernetes guardrails |
-| Kubernetes | Admission/runtime/access controls |
-| DevSecOps | Automated security and delivery verification |
-| Cloud Infrastructure | Terraform/HCL and cloud patterns |
-| Linux Engineering | eBPF / Traffic Control |
-| Supply Chain Security | Signing and attestations |
-| SRE | Telemetry, metrics and SLO verification |
-| Resilience | Backup and recovery verification |
-| Application Security | FastAPI Payment Core |
-
-## 12. Project & Contact
-
-<p align="center">
-  <a href="https://github.com/kunalnios44-ctrl/enterprise-platform-mesh">
-    <img src="https://img.shields.io/badge/EXPLORE-PROJECT-2563EB?style=for-the-badge&logo=github&logoColor=white" alt="Explore project">
+  <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core">
+    <img src="https://img.shields.io/badge/EXPLORE-REPOSITORY-2563EB?style=for-the-badge&logo=github&logoColor=white" alt="Explore repository">
   </a>
-  <a href="https://github.com/kunalnios44-ctrl/enterprise-platform-mesh/actions">
-    <img src="https://img.shields.io/badge/VIEW-LIVE%20CI%2FCD-16A34A?style=for-the-badge&logo=githubactions&logoColor=white" alt="View CI CD">
+  <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions">
+    <img src="https://img.shields.io/badge/VIEW-LIVE%20CI-16A34A?style=for-the-badge&logo=githubactions&logoColor=white" alt="View live CI">
+  </a>
+  <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/docs/PROOF_OF_WORK.md">
+    <img src="https://img.shields.io/badge/READ-PROOF%20OF%20WORK-7C3AED?style=for-the-badge" alt="Read proof of work">
   </a>
 </p>
 
 <p align="center">
   <strong>Kunal Kashyap</strong>
   <br>
-  Cloud Infrastructure • Platform Engineering • DevSecOps
+  Cloud Infrastructure • Platform Engineering • DevSecOps • Distributed Systems
   <br><br>
   <a href="https://github.com/kunalnios44-ctrl">GitHub Profile</a>
-  <br>
-  <a href="mailto:kunalnios44@gmail.com">kunalnios44@gmail.com</a>
 </p>
 
 <p align="center">
-  <sub>Built through practical engineering, implementation, testing and continuous verification.</sub>
+  <sub>Built through practical implementation, testing, verification, and iterative systems engineering.</sub>
 </p>
