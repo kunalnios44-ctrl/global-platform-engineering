@@ -8,41 +8,105 @@
 [![Platform](https://img.shields.io/badge/Platform-Termux%20%7C%20Linux-1f6feb?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/kunalnios44-ctrl/svarga-mesh-core)
 [![CI](https://img.shields.io/github/actions/workflow/status/kunalnios44-ctrl/svarga-mesh-core/verify.yml?branch=main&style=for-the-badge&label=verification)](https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions/workflows/verify.yml)
 [![Language](https://img.shields.io/badge/Primary%20language-Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://go.dev/)
+[![License](https://img.shields.io/badge/License-Engineering%20Project-6f42c1?style=for-the-badge)](https://github.com/kunalnios44-ctrl/svarga-mesh-core)
 
-**A Go-based engineering project exploring the storage, consensus, and control-plane building blocks behind distributed systems.**
+### Go • Storage • Consensus • Control Plane
 
-[Architecture](docs/ARCHITECTURE.md) · [Live Proof of Work](docs/PROOF_OF_WORK.md) · [Source](https://github.com/kunalnios44-ctrl/svarga-mesh-core) · [Actions](https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions)
+**A focused engineering project exploring the building blocks behind reliable distributed systems.**
+
+[Architecture](docs/ARCHITECTURE.md) · [Proof of Work](docs/PROOF_OF_WORK.md) · [Source](https://github.com/kunalnios44-ctrl/svarga-mesh-core) · [Actions](https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions)
 
 </div>
 
 ---
 
-## Project status
+## 🧭 Project Status
 
-> **Early implementation — not production-ready.** This repository contains foundational components, not a complete Raft cluster. Peer replication, leader elections, quorum commit, snapshots, membership changes, and multi-node fault testing are not implemented yet.
+> **Early implementation — not production-ready.**
 
-Svarga Mesh Core is being developed incrementally with an emphasis on explicit safety boundaries, testable components, and honest implementation status.
+Svarga Mesh Core is an incremental Go systems-engineering project focused on durable storage, consensus primitives, fencing, deterministic state transitions, and a small control-plane surface.
 
-## What is implemented
+This is **not a complete Raft cluster**. Peer replication, leader elections, quorum commit, snapshots, membership changes, authenticated peer transport, and multi-node fault testing remain future work.
 
-| Component | Current responsibility |
+---
+
+## ⚙️ What Exists Today
+
+| Area | Implemented capability |
 |---|---|
-| `internal/wal` | Length-framed append-only records, CRC32 validation, synchronous append, and torn-tail recovery |
-| `internal/consensus` | In-memory role/term transitions and atomic metadata-file replacement |
-| `internal/fencing` | Process-local monotonic epoch advancement and stale-epoch checks |
-| `internal/statemachine` | Deterministic start/stop transitions and event replay |
-| `cmd/svargad` | HTTP `/healthz` and `/version` endpoints with graceful shutdown |
-| `cmd/svargactl` | Local `version`, `status`, and `help` commands |
+| 💾 **WAL** | Length-framed append-only records, CRC32 validation, synchronous append, and torn-tail recovery |
+| 🧠 **Consensus** | In-memory role/term transitions and atomic metadata-file replacement |
+| 🔒 **Fencing** | Process-local monotonic epochs and stale-epoch checks |
+| 🔁 **State Machine** | Deterministic start/stop transitions and event replay |
+| 🌐 **Daemon** | HTTP `/healthz` and `/version` endpoints with graceful shutdown |
+| 🖥️ **CLI** | Local `version`, `status`, and `help` commands |
+| 🧪 **Verification** | Formatting, `go vet`, tests, and build through GitHub Actions |
 
-### Design focus
+---
 
-- **Durable log foundation:** checksummed records and recovery handling for incomplete trailing writes.
-- **Consensus foundations:** explicit term and role state, without claiming a completed Raft protocol.
-- **Fencing:** monotonic epochs to reject stale operations within the current process.
-- **Deterministic transitions:** predictable state-machine behavior and replay.
-- **Operational basics:** a small daemon, health/version endpoints, and a local command-line interface.
+## 🔬 Engineering Focus
 
-## Repository layout
+### 💾 Durable Log Foundation
+- Checksummed WAL records
+- Synchronous append semantics
+- Recovery from incomplete trailing writes
+- Corruption checks for invalid records
+
+### 🧠 Consensus Foundations
+- Explicit role and term state
+- Clear separation between implemented primitives and future Raft protocol work
+- No claim of completed leader election or quorum consensus
+
+### 🔒 Fencing & Safety
+- Monotonic process-local epochs
+- Stale-operation rejection
+- Explicit boundary: fencing is **not** a distributed lock
+
+### 🔁 Deterministic State
+- Predictable transitions
+- Event replay
+- Small, testable internal components
+
+### 🌐 Control Plane Basics
+- Lightweight Go daemon
+- Local health/version endpoints
+- Local CLI for basic inspection
+
+---
+
+## 🏗️ Architecture
+
+```text
+                    ┌─────────────────────────┐
+                    │       svargactl         │
+                    │     Local CLI Surface   │
+                    └────────────┬────────────┘
+                                 │
+                                 ▼
+                    ┌─────────────────────────┐
+                    │        svargad           │
+                    │     HTTP Control Plane   │
+                    └────────────┬────────────┘
+                                 │
+             ┌───────────────────┼───────────────────┐
+             ▼                   ▼                   ▼
+       ┌───────────┐       ┌────────────┐      ┌──────────────┐
+       │    WAL    │       │ Consensus  │      │ State Machine│
+       │ durability│       │ primitives │      │ deterministic│
+       └───────────┘       └────────────┘      └──────────────┘
+                                 │
+                                 ▼
+                          ┌────────────┐
+                          │  Fencing   │
+                          │   epochs   │
+                          └────────────┘
+```
+
+See the detailed [architecture document](docs/ARCHITECTURE.md).
+
+---
+
+## 📁 Repository Layout
 
 ```text
 .
@@ -55,7 +119,8 @@ Svarga Mesh Core is being developed incrementally with an emphasis on explicit s
 │   ├── svargactl/
 │   └── svargad/
 ├── docs/
-│   └── ARCHITECTURE.md
+│   ├── ARCHITECTURE.md
+│   └── PROOF_OF_WORK.md
 └── internal/
     ├── consensus/
     ├── fencing/
@@ -63,18 +128,20 @@ Svarga Mesh Core is being developed incrementally with an emphasis on explicit s
     └── wal/
 ```
 
-## Quick start
+---
 
-**Requirements:** Go 1.26.4 or newer.
+## 🚀 Quick Start
 
-Clone and enter the repository:
+**Requirement:** Go 1.26.4 or newer.
+
+### 1. Clone
 
 ```bash
 git clone https://github.com/kunalnios44-ctrl/svarga-mesh-core.git
 cd svarga-mesh-core
 ```
 
-Format, test, vet, and build:
+### 2. Format, test, vet & build
 
 ```bash
 gofmt -w $(find . -name '*.go' -type f)
@@ -83,7 +150,7 @@ go vet ./...
 go build ./...
 ```
 
-Run the CLI:
+### 3. Inspect the CLI
 
 ```bash
 go run ./cmd/svargactl version
@@ -91,13 +158,13 @@ go run ./cmd/svargactl status
 go run ./cmd/svargactl help
 ```
 
-Run the daemon and check its local endpoints:
+### 4. Run the daemon
 
 ```bash
 go run ./cmd/svargad
 ```
 
-In another terminal:
+Then, from another terminal:
 
 ```bash
 curl -fsS http://127.0.0.1:8080/healthz
@@ -106,37 +173,92 @@ curl -fsS http://127.0.0.1:8080/version
 
 Set `SVARGA_HTTP_ADDR` to change the daemon listen address.
 
-## Safety boundaries
+---
 
-- WAL append success is returned only after the append is synchronised.
-- Incomplete trailing WAL records are truncated during recovery.
-- Checksum mismatches and oversized records are treated as corruption.
-- The fencing guard is process-local; it is **not** a distributed lock.
-- The CLI status command is local-only and does not inspect a live cluster.
-- The daemon health endpoint reports process health, not Raft quorum or application readiness.
+## 🛡️ Safety Boundaries
 
-## Development environment and contribution transparency\n\nDevelopment has been carried out on an Android device using Termux and Go. AI assistance was used for parts of planning, debugging, code review, and documentation; the actual source, Git history, tests, and CI runs are linked as inspectable evidence. AI assistance is disclosed and is not presented as a substitute for implementation or verification.\n\nSee the detailed [Live Proof of Work](docs/PROOF_OF_WORK.md) for source links, selected commits, verification commands, environment notes, and current limitations.\n\n**Contact:** [kunalnios44@gmail.com](mailto:kunalnios44@gmail.com)\n\n## Roadmap
+| Boundary | Meaning |
+|---|---|
+| 💾 WAL sync | Append success is returned only after the append is synchronised |
+| 🧹 Tail recovery | Incomplete trailing WAL records are truncated during recovery |
+| 🚨 Corruption | Checksum mismatches and oversized records are rejected |
+| 🔒 Fencing | Process-local only; **not** a distributed lock |
+| 🖥️ CLI status | Local-only; it does not inspect a live cluster |
+| ❤️ Health endpoint | Process health only; it does not report Raft quorum or application readiness |
 
-1. Persist term and vote updates through the consensus transition path.
-2. Define and test Raft `RequestVote` and `AppendEntries` handling.
-3. Implement election timeouts, heartbeats, quorum tracking, and leader step-down.
-4. Replicate log entries and apply only committed entries to the state machine.
-5. Add snapshots, restart integration tests, and multi-node failure testing.
-6. Add authenticated peer transport and operational metrics.
+These boundaries are intentionally documented so the repository does not overstate what has been built.
 
-## Verification
+---
 
-The repository's GitHub Actions workflow is defined in [`.github/workflows/verify.yml`](.github/workflows/verify.yml). It checks formatting, runs `go vet`, executes tests, and builds the Go packages.
+## 🧪 Verification
 
-[![View workflow runs](https://img.shields.io/badge/GitHub_Actions-View_workflow_runs-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions)
+The GitHub Actions workflow is defined in `.github/workflows/verify.yml`.
+
+It currently checks:
+
+- ✅ Go formatting
+- ✅ `go vet ./...`
+- ✅ `go test -count=1 ./...`
+- ✅ `go build ./...`
+
+[![View GitHub Actions](https://img.shields.io/badge/GitHub_Actions-View%20Runs-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions)
+
+> The workflow definition is shown above; actual run status should always be verified from GitHub Actions rather than assumed from the README.
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Persist term and vote updates through the consensus transition path
+- [ ] Define and test Raft `RequestVote` and `AppendEntries`
+- [ ] Implement election timeouts and heartbeats
+- [ ] Add quorum tracking and leader step-down
+- [ ] Replicate log entries and apply only committed entries
+- [ ] Add snapshots and restart integration tests
+- [ ] Add multi-node failure testing
+- [ ] Add authenticated peer transport
+- [ ] Add operational metrics
+
+---
+
+## 🔍 Proof of Work
+
+Development has been carried out on an **Android device using Termux and Go**.
+
+AI assistance was used for parts of planning, debugging, code review, and documentation. The repository's source code, Git history, tests, and CI configuration remain inspectable evidence. AI assistance is disclosed and is not presented as a substitute for implementation or verification.
+
+👉 **[Read the Proof of Work](docs/PROOF_OF_WORK.md)**
+
+---
+
+## 📌 Project Principles
+
+<div align="center">
+
+**Build → Test → Verify → Document → Improve**
+
+No completed feature is presented as a roadmap item.  
+No production claim is made where the implementation does not support it.
+
+</div>
 
 ---
 
 <div align="center">
 
-**Svarga Mesh Core**  
-*Building distributed-systems foundations one verified component at a time.*
+### 🌌 Svarga Mesh Core
 
-<sub>Implementation status is documented as it exists today; roadmap items are not presented as completed features.</sub>
+**Distributed-systems foundations, built one verified component at a time.**
+
+<sub>Go • WAL • Consensus Foundations • Fencing • State Machine • Control Plane</sub>
+
+<br/><br/>
+
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/kunalnios44-ctrl/svarga-mesh-core)
+[![Proof](https://img.shields.io/badge/Proof_of_Work-Inspect-6f42c1?style=for-the-badge)](docs/PROOF_OF_WORK.md)
+
+<br/>
+
+**Contact:** kunalnios44@gmail.com
 
 </div>
