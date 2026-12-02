@@ -11,7 +11,7 @@
 
 **A Go-based engineering project exploring the storage, consensus, and control-plane building blocks behind distributed systems.**
 
-[Architecture](docs/ARCHITECTURE.md) · [Source](https://github.com/kunalnios44-ctrl/svarga-mesh-core) · [Actions](https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions)
+[Architecture](docs/ARCHITECTURE.md) · [Live Proof of Work](docs/PROOF_OF_WORK.md) · [Source](https://github.com/kunalnios44-ctrl/svarga-mesh-core) · [Actions](https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions)
 
 </div>
 
@@ -115,7 +115,7 @@ Set `SVARGA_HTTP_ADDR` to change the daemon listen address.
 - The CLI status command is local-only and does not inspect a live cluster.
 - The daemon health endpoint reports process health, not Raft quorum or application readiness.
 
-## Roadmap
+## Development environment and contribution transparency\n\nDevelopment has been carried out on an Android device using Termux and Go. AI assistance was used for parts of planning, debugging, code review, and documentation; the actual source, Git history, tests, and CI runs are linked as inspectable evidence. AI assistance is disclosed and is not presented as a substitute for implementation or verification.\n\nSee the detailed [Live Proof of Work](docs/PROOF_OF_WORK.md) for source links, selected commits, verification commands, environment notes, and current limitations.\n\n**Contact:** [kunalnios44@gmail.com](mailto:kunalnios44@gmail.com)\n\n## Roadmap
 
 1. Persist term and vote updates through the consensus transition path.
 2. Define and test Raft `RequestVote` and `AppendEntries` handling.
@@ -128,7 +128,7 @@ Set `SVARGA_HTTP_ADDR` to change the daemon listen address.
 
 The repository's GitHub Actions workflow is defined in [`.github/workflows/verify.yml`](.github/workflows/verify.yml). It checks formatting, runs `go vet`, executes tests, and builds the Go packages.
 
-[![View workflow runs](https://img.shields.io/badge/ GitHub-Actions%20workflow-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions)
+[![View workflow runs](https://img.shields.io/badge/GitHub_Actions-View_workflow_runs-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions)
 
 ---
 
