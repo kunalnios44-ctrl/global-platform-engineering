@@ -59,3 +59,16 @@ func TestMetaStoreOverwriteIsAtomic(t *testing.T) {
 		t.Fatalf("metadata mismatch: got %+v, want %+v", got, second)
 	}
 }
+
+func TestMetaStoreRejectsEmptyPath(t *testing.T) {
+	store := NewMetaStore("")
+
+	err := store.Save(Metadata{
+		CurrentTerm: 1,
+		VotedFor:    "node-1",
+	})
+
+	if err != ErrInvalidMetadata {
+		t.Fatalf("expected ErrInvalidMetadata, got %v", err)
+	}
+}
