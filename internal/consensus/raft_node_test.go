@@ -93,3 +93,21 @@ func TestBecomeFollowerAcceptsNewTerm(t *testing.T) {
 		t.Fatalf("expected vote to be cleared, got %q", n.VotedFor())
 	}
 }
+
+func TestRepeatedElectionIncrementsTerm(t *testing.T) {
+	n := NewRaftNode("node-1")
+
+	n.BecomeCandidate()
+	if n.Term() != 1 {
+		t.Fatalf("expected term 1, got %d", n.Term())
+	}
+
+	n.BecomeCandidate()
+	if n.Term() != 2 {
+		t.Fatalf("expected term 2 after new election, got %d", n.Term())
+	}
+
+	if n.VotedFor() != "node-1" {
+		t.Fatalf("expected self-vote, got %q", n.VotedFor())
+	}
+}
