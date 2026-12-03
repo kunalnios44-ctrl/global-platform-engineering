@@ -145,6 +145,7 @@ Do not use this repository as a production consensus database or as the sole aut
 
 - [Architecture notes](docs/ARCHITECTURE.md)
 - [Proof of Work and verification evidence](docs/PROOF_OF_WORK.md)
+- [Verification log — dated CI evidence](docs/VERIFICATION_LOG.md)
 - [Commit history](https://github.com/kunalnios44-ctrl/svarga-mesh-core/commits/main)
 - [Automated CI history](https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions)
 
