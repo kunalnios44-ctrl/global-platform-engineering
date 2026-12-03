@@ -164,6 +164,38 @@ AI assistance does not mean that an AI system independently executed commands on
 - Module: `github.com/kunalnios44-ctrl/svarga-mesh-core`.
 - External Go module dependencies: none currently declared.
 
+## Tools & Technologies Used
+
+The following list reflects tools present in the repository workflow and technologies used by the current implementation.
+
+<p align="left">
+  <img src="https://img.shields.io/badge/Go-1.26.4-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go 1.26.4">
+  <img src="https://img.shields.io/badge/Git-Version_Control-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git">
+  <img src="https://img.shields.io/badge/GitHub-Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions">
+  <img src="https://img.shields.io/badge/Termux-Android_Environment-000000?style=for-the-badge&logo=android&logoColor=white" alt="Termux">
+  <img src="https://img.shields.io/badge/Go_Standard_Library-No_Third--Party_Modules-5B8C5A?style=for-the-badge&logo=go&logoColor=white" alt="Go standard library">
+</p>
+
+### Verification tools
+
+- `gofmt` — Go source formatting.
+- `go vet` — static analysis.
+- `go test` — package tests.
+- `go test -race` — race-enabled tests.
+- `go build` — package build verification.
+
+### Engineering areas implemented
+
+- Local disk Write-Ahead Logging (WAL) and metadata persistence.
+- Raft-inspired consensus term, role and vote state foundations.
+- State-machine transitions and deterministic event replay.
+- Lease lifecycle and local fencing epochs.
+- Workload policy evaluation and audit hash-chain primitives.
+- In-process control-plane coordination.
+- Local Go HTTP daemon and command-line interface.
+
+These labels describe the current source and repository workflow. They do not imply a completed multi-node Raft cluster, production deployment, or distributed control plane.
+
 ---
 
 <p align="center">
