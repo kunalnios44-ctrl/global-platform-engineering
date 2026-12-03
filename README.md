@@ -184,6 +184,22 @@ AI assistance has been used during parts of planning, code review, debugging and
 
 AI assistance does not mean that an AI system independently executed commands on the development device. Actual implementation and verification evidence must be checked in the source files, tests, commit history and workflow logs. Only checks that have actually completed successfully for a specific revision should be described as passing.
 
+## Contact
+
+<p align="center">
+  <a href="mailto:kunalnios44@gmail.com">
+    <img src="https://img.shields.io/badge/✉️-Email- D14836?style=for-the-badge" alt="Email">
+  </a>
+  <a href="https://github.com/kunalnios44-ctrl">
+    <img src="https://img.shields.io/badge/🐙-GitHub-181717?style=for-the-badge" alt="GitHub profile">
+  </a>
+</p>
+
+<p align="center">
+  ✉️ <a href="mailto:kunalnios44@gmail.com">kunalnios44@gmail.com</a><br>
+  🐙 <a href="https://github.com/kunalnios44-ctrl">kunalnios44-ctrl</a>
+</p>
+
 ## Development environment
 
 - Device workflow: Android with Termux.
