@@ -75,8 +75,12 @@ svarga-mesh-core/
 │   ├── ARCHITECTURE.md
 │   └── PROOF_OF_WORK.md
 ├── internal/
+│   ├── audit/
 │   ├── consensus/
+│   ├── controlplane/
 │   ├── fencing/
+│   ├── lease/
+│   ├── policy/
 │   ├── statemachine/
 │   └── wal/
 ├── go.mod
@@ -133,6 +137,30 @@ Those are separate pieces that still need to be built and verified.
 Source:
 
 - [internal/consensus](https://github.com/kunalnios44-ctrl/svarga-mesh-core/tree/main/internal/consensus)
+
+## Lease lifecycle
+
+The lease package models workload lease states, expiry checks, and guarded state transitions. Terminal states cannot be reactivated, and expired leases reject activation.
+
+Source: [internal/lease](https://github.com/kunalnios44-ctrl/svarga-mesh-core/tree/main/internal/lease)
+
+## Policy engine
+
+The policy engine evaluates workload allowlists, SHA-256 artifact digests, TTL bounds, and permitted egress targets. Successful evaluation issues a short-lived capability token and produces an admitted lease.
+
+Source: [internal/policy](https://github.com/kunalnios44-ctrl/svarga-mesh-core/tree/main/internal/policy)
+
+## Audit log
+
+The audit package records lease actions in an in-memory, SHA-256-linked hash chain and verifies record order, previous hashes, and entry integrity. This is an integrity primitive, not persistent or tamper-proof external audit storage.
+
+Source: [internal/audit](https://github.com/kunalnios44-ctrl/svarga-mesh-core/tree/main/internal/audit)
+
+## Control-plane coordinator
+
+The coordinator connects policy evaluation, lease admission/activation/revocation, and audit recording. It provides an explicit local control-plane workflow; it is not a multi-node control plane.
+
+Source: [internal/controlplane](https://github.com/kunalnios44-ctrl/svarga-mesh-core/tree/main/internal/controlplane)
 
 ## State machine
 

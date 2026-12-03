@@ -10,11 +10,11 @@ func newTestLease() *Lease {
 	now := time.Date(2026, 12, 3, 10, 0, 0, 0, time.UTC)
 
 	return &Lease{
-		ID:        "lease-001",
+		ID:         "lease-001",
 		WorkloadID: "workload-001",
-		State:     StatePending,
-		CreatedAt: now,
-		ExpiresAt: now.Add(time.Hour),
+		State:      StatePending,
+		CreatedAt:  now,
+		ExpiresAt:  now.Add(time.Hour),
 	}
 }
 

@@ -15,6 +15,10 @@ This document records what can be inspected in the repository at the current rev
 |---|---|---|
 | Local write-ahead log | [`internal/wal/disk_wal.go`](../internal/wal/disk_wal.go) | Length-prefixed records, CRC32 checks, bounded record size, append sync, recovery of incomplete trailing records |
 | Fencing primitive | [`internal/fencing/epoch.go`](../internal/fencing/epoch.go) | Mutex-protected monotonic epoch, stale-epoch rejection |
+| Lease lifecycle | [`internal/lease/lease.go`](../internal/lease/lease.go) and tests | Lease states, expiry handling, guarded transitions, terminal-state behavior |
+| Policy engine | [`internal/policy/engine.go`](../internal/policy/engine.go) and tests | Workload allowlist, SHA-256 digest validation, TTL bounds, egress allowlist, ephemeral capability token |
+| Audit chain | [`internal/audit/log.go`](../internal/audit/log.go) and tests | In-memory SHA-256-linked records and tamper/integrity verification |
+| Control-plane coordinator | [`internal/controlplane/coordinator.go`](../internal/controlplane/coordinator.go) and tests | Local lease admission, activation, revocation, and audit integration |
 | Daemon | [`cmd/svargad/main.go`](../cmd/svargad/main.go) | Local HTTP health/version handlers, configurable bind address, signal-aware graceful shutdown |
 | CLI | [`cmd/svargactl/main.go`](../cmd/svargactl/main.go) | Version/help/status commands and explicit “not connected” status |
 | Architecture | [`docs/ARCHITECTURE.md`](ARCHITECTURE.md) | Package boundaries, safety invariants, delivery stages and production-readiness limits |
