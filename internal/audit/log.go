@@ -5,6 +5,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"sync"
 	"time"
 )
 
@@ -21,10 +22,14 @@ type Record struct {
 }
 
 type Log struct {
+	mu      sync.RWMutex
 	records []Record
 }
 
 func (l *Log) Append(leaseID, action, outcome string, now time.Time) Record {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+
 	idx := len(l.records)
 	prevHash := "GENESIS"
 	if idx > 0 {
@@ -45,6 +50,9 @@ func (l *Log) Append(leaseID, action, outcome string, now time.Time) Record {
 }
 
 func (l *Log) VerifyChain() error {
+	l.mu.RLock()
+	defer l.mu.RUnlock()
+
 	expectedPrev := "GENESIS"
 	for i, rec := range l.records {
 		if rec.Index != i {
@@ -62,22 +70,18 @@ func (l *Log) VerifyChain() error {
 }
 
 func (l *Log) Len() int {
+	l.mu.RLock()
+	defer l.mu.RUnlock()
 	return len(l.records)
 }
 
 func (l *Log) Records() []Record {
+	l.mu.RLock()
+	defer l.mu.RUnlock()
+
 	out := make([]Record, len(l.records))
 	copy(out, l.records)
 	return out
-}
-
-// TamperForTest simulates record tampering to verify tamper detection.
-func (l *Log) TamperForTest(index int, newOutcome string) error {
-	if index < 0 || index >= len(l.records) {
-		return errors.New("index out of range")
-	}
-	l.records[index].Outcome = newOutcome
-	return nil
 }
 
 func computeRecordHash(r Record) string {

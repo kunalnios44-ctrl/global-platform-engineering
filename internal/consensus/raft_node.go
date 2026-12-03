@@ -5,9 +5,7 @@ import (
 	"sync"
 )
 
-var (
-	ErrInvalidRaftState = errors.New("consensus: invalid raft state")
-)
+var ErrInvalidRaftState = errors.New("consensus: invalid raft state")
 
 type Role uint8
 
@@ -26,10 +24,7 @@ type RaftNode struct {
 }
 
 func NewRaftNode(id string) *RaftNode {
-	return &RaftNode{
-		id:   id,
-		role: Follower,
-	}
+	return &RaftNode{id: id, role: Follower}
 }
 
 func (n *RaftNode) ID() string {
@@ -85,8 +80,10 @@ func (n *RaftNode) BecomeFollower(term uint64) error {
 		return ErrInvalidRaftState
 	}
 
-	n.term = term
+	if term > n.term {
+		n.term = term
+		n.votedFor = ""
+	}
 	n.role = Follower
-	n.votedFor = ""
 	return nil
 }

@@ -1,73 +1,69 @@
 # Svarga Mesh Core
 
 <p align="center">
-  <img src="./assets/svarga-mesh-banner.svg" width="100%" alt="Svarga Mesh Core premium banner">
+  <img src="./assets/svarga-mesh-banner.svg" width="100%" alt="Svarga Mesh Core engineering banner">
 </p>
 
 <p align="center">
-  <strong>Go • Distributed Systems • Reliable Storage • Consensus Foundations</strong>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Go-1.26%2B-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go 1.26+">
-  <img src="https://img.shields.io/badge/WAL-Durable%20Storage-06B6D4?style=for-the-badge" alt="WAL">
-  <img src="https://img.shields.io/badge/Fencing-Epoch%20Safety-8B5CF6?style=for-the-badge" alt="Fencing">
-  <img src="https://img.shields.io/badge/State%20Machine-Deterministic-10B981?style=for-the-badge" alt="State Machine">
-  <img src="https://img.shields.io/badge/Consensus-Foundations-3B82F6?style=for-the-badge" alt="Consensus foundations">
+  <strong>Go · Distributed Systems Foundations · Durable Storage · Control-Plane Primitives</strong>
 </p>
 
 <p align="center">
   <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions/workflows/verify.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/kunalnios44-ctrl/svarga-mesh-core/verify.yml?branch=main&style=for-the-badge&label=VERIFY" alt="Verify">
+    <img src="https://img.shields.io/github/actions/workflow/status/kunalnios44-ctrl/svarga-mesh-core/verify.yml?branch=main&style=for-the-badge&label=CI%20VERIFY" alt="GitHub Actions verification status">
   </a>
   <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/commits/main">
-    <img src="https://img.shields.io/github/last-commit/kunalnios44-ctrl/svarga-mesh-core?style=for-the-badge" alt="Last commit">
+    <img src="https://img.shields.io/github/last-commit/kunalnios44-ctrl/svarga-mesh-core?style=for-the-badge&label=LAST%20COMMIT" alt="Latest commit">
   </a>
+  <img src="https://img.shields.io/badge/Go-1.26.4-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go 1.26.4">
 </p>
 
-## Architecture
-
 <p align="center">
-  <img src="./assets/svarga-mesh-architecture.svg" width="100%" alt="Svarga Mesh Core architecture diagram">
-</p>
-
-> **Diagram scope:** this is a repository-grounded architecture view. It shows the components that currently exist in the codebase; it does not imply a completed Raft cluster, peer replication layer, quorum commit, or production-ready distributed database.
-
-<p align="center">
-  <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions/workflows/verify.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/kunalnios44-ctrl/svarga-mesh-core/verify.yml?branch=main&style=for-the-badge&label=VERIFY" alt="Verify">
-  </a>
-  <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/commits/main">
-    <img src="https://img.shields.io/github/last-commit/kunalnios44-ctrl/svarga-mesh-core?style=for-the-badge" alt="Last commit">
-  </a>
-  <img src="https://img.shields.io/badge/Go-1.26%2B-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go 1.26+">
+  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="docs/PROOF_OF_WORK.md">Proof of Work</a> ·
+  <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions">CI Runs</a> ·
+  <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/commits/main">Commit History</a>
 </p>
 
 ---
 
-## What this repository is
+## Project overview
 
-Svarga Mesh Core is a Go project for working through the lower-level pieces of a distributed system.
+Svarga Mesh Core is a Go engineering project for implementing and testing lower-level components that a distributed control plane may need. The repository currently contains local storage, state and safety primitives, a small local daemon, a local CLI, and an in-process control-plane workflow.
 
-The code is being built from small components first:
+The implementation is incremental. A package being present does not mean that a complete distributed protocol or production service exists.
 
-- disk-backed WAL
-- fencing with monotonic epochs
-- consensus state
-- deterministic state-machine transitions
-- a small daemon
-- a local CLI
-- tests and GitHub Actions verification
+## Architecture
 
-The repository is **not** presented as a finished distributed database or a finished Raft implementation.
+<p align="center">
+  <img src="./assets/svarga-mesh-architecture.svg" width="100%" alt="Current Svarga Mesh Core component architecture">
+</p>
 
-## Current repository layout
+The diagram represents current source packages. The CLI is not connected to the daemon through a management API. There is no peer replication or multi-node control plane in this revision.
+
+## Implemented components
+
+| Component | Current responsibility | Source |
+|---|---|---|
+| Disk WAL | Length-prefixed records, CRC32 integrity, append sync and incomplete-tail recovery | [internal/wal](internal/wal/) |
+| Consensus state | In-memory Raft role, term and vote state; metadata stored separately | [internal/consensus](internal/consensus/) |
+| Fencing | Mutex-protected monotonic epoch guard and stale-epoch rejection | [internal/fencing](internal/fencing/) |
+| State machine | Explicit deterministic state transitions and event replay | [internal/statemachine](internal/statemachine/) |
+| Lease lifecycle | Admission, activation, expiry, revocation and failure transitions | [internal/lease](internal/lease/) |
+| Policy engine | Workload allowlist, SHA-256 digest validation, TTL bounds and egress allowlist | [internal/policy](internal/policy/) |
+| Audit log | In-memory SHA-256-linked records with integrity verification and synchronized access | [internal/audit](internal/audit/) |
+| Local coordinator | In-process policy, lease and audit workflow | [internal/controlplane](internal/controlplane/) |
+| Daemon | Local HTTP health/version endpoints and signal-aware shutdown | [cmd/svargad](cmd/svargad/) |
+| CLI | Local version/help and explicitly disconnected status commands | [cmd/svargactl](cmd/svargactl/) |
+
+## Repository layout
 
 ```text
 svarga-mesh-core/
-├── .github/
-│   └── workflows/
+├── .github/workflows/verify.yml
 ├── assets/
+│   ├── svarga-mesh-banner.svg
+│   └── svarga-mesh-architecture.svg
 ├── cmd/
 │   ├── svargactl/
 │   └── svargad/
@@ -83,174 +79,61 @@ svarga-mesh-core/
 │   ├── policy/
 │   ├── statemachine/
 │   └── wal/
-├── go.mod
-└── README.md
+└── go.mod
 ```
-
-## WAL
-
-The WAL is the storage layer.
-
-Current work covers durable records, checksums and recovery handling for an incomplete tail. The implementation lives under:
-
-`internal/wal/`
-
-Source:
-
-- [disk_wal.go](https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/internal/wal/disk_wal.go)
-
-## Fencing
-
-Fencing uses monotonic epochs.
-
-The basic rule is:
-
-```text
-newer epoch  -> accepted
-older epoch  -> rejected
-```
-
-This gives the system a way to reject work associated with an older state/owner.
-
-Source:
-
-- [epoch.go](https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/internal/fencing/epoch.go)
-
-## Consensus state
-
-The repository has a consensus package for the state and transitions needed as a base for distributed consensus.
-
-This is **not** a claim that the repository currently has a complete Raft cluster.
-
-Not implemented as a completed system:
-
-- peer replication
-- multi-node leader election
-- quorum commit
-- snapshots
-- membership changes
-- authenticated peer transport
-- production-scale fault testing
-
-Those are separate pieces that still need to be built and verified.
-
-Source:
-
-- [internal/consensus](https://github.com/kunalnios44-ctrl/svarga-mesh-core/tree/main/internal/consensus)
-
-## Lease lifecycle
-
-The lease package models workload lease states, expiry checks, and guarded state transitions. Terminal states cannot be reactivated, and expired leases reject activation.
-
-Source: [internal/lease](https://github.com/kunalnios44-ctrl/svarga-mesh-core/tree/main/internal/lease)
-
-## Policy engine
-
-The policy engine evaluates workload allowlists, SHA-256 artifact digests, TTL bounds, and permitted egress targets. Successful evaluation issues a short-lived capability token and produces an admitted lease.
-
-Source: [internal/policy](https://github.com/kunalnios44-ctrl/svarga-mesh-core/tree/main/internal/policy)
-
-## Audit log
-
-The audit package records lease actions in an in-memory, SHA-256-linked hash chain and verifies record order, previous hashes, and entry integrity. This is an integrity primitive, not persistent or tamper-proof external audit storage.
-
-Source: [internal/audit](https://github.com/kunalnios44-ctrl/svarga-mesh-core/tree/main/internal/audit)
-
-## Control-plane coordinator
-
-The coordinator connects policy evaluation, lease admission/activation/revocation, and audit recording. It provides an explicit local control-plane workflow; it is not a multi-node control plane.
-
-Source: [internal/controlplane](https://github.com/kunalnios44-ctrl/svarga-mesh-core/tree/main/internal/controlplane)
-
-## State machine
-
-The state-machine package keeps state transitions explicit and deterministic.
-
-Source:
-
-- [internal/statemachine](https://github.com/kunalnios44-ctrl/svarga-mesh-core/tree/main/internal/statemachine)
-
-## Daemon
-
-The repository contains `svargad`, a small local daemon with health/version endpoints and graceful shutdown handling.
-
-Source:
-
-- [cmd/svargad](https://github.com/kunalnios44-ctrl/svarga-mesh-core/tree/main/cmd/svargad)
-
-## CLI
-
-`svargactl` is the local command-line interface for the project.
-
-Current commands include:
-
-```text
-svargactl version
-svargactl status
-svargactl help
-```
-
-Source:
-
-- [cmd/svargactl](https://github.com/kunalnios44-ctrl/svarga-mesh-core/tree/main/cmd/svargactl)
 
 ## Verification
 
-The main workflow is:
+Run from the repository root with Go 1.26.4:
 
-```text
-gofmt
-  ↓
-go vet
-  ↓
-go test
-  ↓
-go build
-```
-
-Run the checks locally with:
-
-```bash
+```sh
 gofmt -w $(find . -name '*.go' -type f)
-go test -count=1 ./...
 go vet ./...
+go test -count=1 ./...
+go test -race -count=1 ./...
 go build ./...
 ```
 
-GitHub Actions:
+GitHub Actions runs the formatting check, vet, standard tests, race-enabled tests and build on pushes and pull requests targeting `main`.
 
-- [Verify workflow](https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions/workflows/verify.yml)
+- [Verification workflow](.github/workflows/verify.yml)
 - [All workflow runs](https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions)
 
-A green run only means the checks configured in that workflow passed for that commit/run.
+A passing workflow proves only that the configured checks passed for that revision. It is not a production-readiness or distributed-consensus certification.
 
-## Documentation
+## Current engineering boundaries
 
-- [Architecture](https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/docs/ARCHITECTURE.md)
-- [Proof of Work](https://github.com/kunalnios44-ctrl/svarga-mesh-core/blob/main/docs/PROOF_OF_WORK.md)
+The following capabilities are not implemented as a complete distributed system:
+
+- peer-to-peer RPC and authenticated peer identity
+- RequestVote / AppendEntries protocol handling
+- election timers, heartbeats and quorum accounting
+- replicated log and quorum commit
+- snapshot creation, restore and log compaction
+- cluster membership changes
+- consensus-backed persistent term/vote integration
+- multi-node partition, crash and recovery testing
+- resource-side distributed fencing
+
+The audit chain is in-memory, not persistent external audit storage. The coordinator is a local workflow, not a networked control plane. The daemon health endpoint reports process health only; it does not report cluster health. The CLI status command does not query a running daemon.
+
+Do not use this repository as a production consensus database or as the sole authority for critical writes.
+
+## Documentation and evidence
+
+- [Architecture notes](docs/ARCHITECTURE.md)
+- [Proof of Work and verification evidence](docs/PROOF_OF_WORK.md)
 - [Commit history](https://github.com/kunalnios44-ctrl/svarga-mesh-core/commits/main)
 
-The Proof of Work document records the development and verification evidence. Source code, tests, Git history and CI runs are the actual evidence for this repository.
+Source code, tests, Git history and CI runs are the evidence for this project. Descriptions and diagrams explain those artifacts; they do not replace them.
 
-## Current status
+## Development disclosure
 
-**Active development — distributed-systems foundations.**
-
-The current focus is to make each layer correct and testable before adding the next distributed-systems feature.
-
-No production-readiness claim is made here. No complete Raft/consensus-cluster claim is made here.
-
-## Related project
-
-**Enterprise Platform Mesh** is a separate repository focused on cloud/platform engineering, Kubernetes, DevSecOps and cloud security.
-
-https://github.com/kunalnios44-ctrl/enterprise-platform-mesh
-
-It is linked here only as a related project. Its implementation is not part of Svarga Mesh Core.
+AI assistance has been used during parts of planning, review, debugging and documentation. This is disclosed transparently. Implementation and verification claims remain inspectable through source files, tests, commit history and workflow runs.
 
 ---
 
 <p align="center">
   <strong>Kunal Kashyap</strong><br>
-  Go • Distributed Systems • Cloud Infrastructure • DevSecOps
+  Go · Distributed Systems · Cloud Infrastructure · DevSecOps
 </p>

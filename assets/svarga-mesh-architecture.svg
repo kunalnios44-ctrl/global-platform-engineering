@@ -1,126 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
-<title id="title">Svarga Mesh Core Architecture</title>
-<desc id="desc">Architecture diagram showing the Svarga CLI and daemon above deterministic state-machine and consensus foundations, with fencing and WAL storage below, plus Go tests, vet and build verification.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1180" viewBox="0 0 1600 1180" role="img" aria-labelledby="title desc">
+<title id="title">Svarga Mesh Core — current architecture</title>
+<desc id="desc">Source-grounded diagram of the local CLI and daemon, an in-process policy lease audit coordinator, consensus state, state machine, fencing, WAL and metadata store, and CI verification. It explicitly identifies unimplemented distributed protocol features.</desc>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#050b16"/><stop offset=".5" stop-color="#0b1728"/><stop offset="1" stop-color="#050914"/></linearGradient>
-  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0ea5e9"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
-  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
-  <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
-  <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#059669"/><stop offset="1" stop-color="#34d399"/></linearGradient>
-  <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#60a5fa" stroke-opacity=".055"/></pattern>
-  <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#38bdf8"/></marker>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#030712"/><stop offset=".55" stop-color="#0b1728"/><stop offset="1" stop-color="#050914"/></linearGradient>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#60a5fa" stroke-opacity=".05"/></pattern>
+ <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#67e8f9"/></marker>
+ <style>
+ text{font-family:Inter,Segoe UI,Arial,sans-serif}.ey{font-size:14px;font-weight:700;letter-spacing:3px;fill:#67e8f9}
+ .h{font-size:30px;font-weight:800;fill:#f8fafc}.sub{font-size:16px;fill:#94a3b8}
+ .label{font-size:20px;font-weight:750;fill:#f8fafc}.body{font-size:15px;fill:#cbd5e1}.path{font-size:13px;fill:#94a3b8}
+ .layer{font-size:13px;font-weight:700;letter-spacing:3px;fill:#64748b}.box{fill:#091827;stroke-width:2}
+ .arr{fill:none;stroke:#67e8f9;stroke-width:2.2;opacity:.72;marker-end:url(#arr)}
+ </style>
 </defs>
+<rect width="1600" height="1180" rx="28" fill="url(#bg)"/><rect x="22" y="22" width="1556" height="1136" rx="22" fill="url(#grid)"/>
+<text x="76" y="76" class="ey">SVARGA MESH CORE / SYSTEM MAP</text>
+<text x="76" y="122" class="h">Current repository architecture</text>
+<text x="76" y="153" class="sub">Local components and in-process primitives · source-grounded scope · no implied cluster functionality</text>
 
-<rect width="1600" height="980" rx="28" fill="url(#bg)"/>
-<rect x="24" y="24" width="1552" height="932" rx="22" fill="url(#grid)"/>
+<text x="76" y="210" class="layer">PROCESS ENTRY POINTS</text>
+<rect x="250" y="180" width="440" height="112" rx="16" class="box" stroke="#22d3ee"/>
+<text x="282" y="221" class="label">svargactl · Local CLI</text><text x="282" y="249" class="body">version · help · status (not connected)</text><text x="282" y="273" class="path">cmd/svargactl</text>
+<rect x="910" y="180" width="440" height="112" rx="16" class="box" stroke="#818cf8"/>
+<text x="942" y="221" class="label">svargad · Local daemon</text><text x="942" y="249" class="body">/healthz · /version · graceful shutdown</text><text x="942" y="273" class="path">cmd/svargad</text>
+<rect x="250" y="307" width="1100" height="48" rx="10" fill="#211b12" stroke="#b45309"/>
+<text x="800" y="337" text-anchor="middle" font-size="15" fill="#fcd34d">No CLI-to-daemon management API yet · daemon does not serve the coordinator</text>
 
-<g font-family="Inter,Segoe UI,Arial,sans-serif">
-  <text x="80" y="82" font-size="18" font-weight="700" letter-spacing="5" fill="#67e8f9">SVARGA MESH CORE / SYSTEM ARCHITECTURE</text>
-  <text x="80" y="116" font-size="14" fill="#64748b">Current repository structure — only implemented components are shown.</text>
+<text x="76" y="414" class="layer">IN-PROCESS CONTROL-PLANE LIBRARY</text>
+<rect x="250" y="386" width="1100" height="226" rx="20" fill="#081523" stroke="#2563eb" stroke-width="2"/>
+<text x="282" y="425" class="sub">Coordinator calls these packages in one process; no network service or cluster orchestration.</text>
+<rect x="290" y="452" width="300" height="126" rx="14" class="box" stroke="#38bdf8"/>
+<text x="316" y="493" class="label">Policy Engine</text><text x="316" y="522" class="body">workload · digest · TTL · egress</text><text x="316" y="553" class="path">internal/policy</text>
+<rect x="650" y="452" width="300" height="126" rx="14" class="box" stroke="#a78bfa"/>
+<text x="676" y="493" class="label">Lease Lifecycle</text><text x="676" y="522" class="body">admit · activate · expire · revoke</text><text x="676" y="553" class="path">internal/lease</text>
+<rect x="1010" y="452" width="300" height="126" rx="14" class="box" stroke="#34d399"/>
+<text x="1036" y="493" class="label">Audit Chain</text><text x="1036" y="522" class="body">in-memory SHA-256 chain</text><text x="1036" y="553" class="path">internal/audit</text>
+<path d="M590 514H640M950 514H1000" class="arr"/>
+<rect x="575" y="584" width="450" height="46" rx="10" fill="#101b35" stroke="#818cf8"/>
+<text x="800" y="613" text-anchor="middle" class="body">Coordinator · internal/controlplane</text>
 
-  <!-- Layer labels -->
-  <text x="80" y="170" font-size="13" font-weight="700" letter-spacing="3" fill="#94a3b8">INTERFACE</text>
-  <text x="80" y="352" font-size="13" font-weight="700" letter-spacing="3" fill="#94a3b8">CORE LOGIC</text>
-  <text x="80" y="570" font-size="13" font-weight="700" letter-spacing="3" fill="#94a3b8">DURABILITY &amp; SAFETY</text>
-  <text x="80" y="792" font-size="13" font-weight="700" letter-spacing="3" fill="#94a3b8">VERIFICATION</text>
+<text x="76" y="690" class="layer">STATE &amp; SAFETY PRIMITIVES</text>
+<rect x="250" y="662" width="1100" height="170" rx="20" fill="#081523" stroke="#0e7490" stroke-width="2"/>
+<rect x="286" y="700" width="310" height="104" rx="14" class="box" stroke="#818cf8"/>
+<text x="310" y="741" class="label">Consensus State</text><text x="310" y="770" class="body">role · term · vote transitions</text><text x="310" y="792" class="path">internal/consensus</text>
+<rect x="645" y="700" width="310" height="104" rx="14" class="box" stroke="#22d3ee"/>
+<text x="669" y="741" class="label">State Machine</text><text x="669" y="770" class="body">explicit transitions · replay</text><text x="669" y="792" class="path">internal/statemachine</text>
+<rect x="1004" y="700" width="310" height="104" rx="14" class="box" stroke="#34d399"/>
+<text x="1028" y="741" class="label">Fencing Guard</text><text x="1028" y="770" class="body">monotonic epoch · stale rejection</text><text x="1028" y="792" class="path">internal/fencing</text>
 
-  <!-- Interface boxes -->
-  <g stroke-width="2">
-    <rect x="260" y="145" width="330" height="145" rx="18" fill="#0b2035" stroke="#38bdf8"/>
-    <rect x="1010" y="145" width="330" height="145" rx="18" fill="#101b35" stroke="#818cf8"/>
-  </g>
-  <g>
-    <circle cx="305" cy="190" r="20" fill="#06263a" stroke="#22d3ee" stroke-width="2"/>
-    <text x="295" y="197" font-size="17" font-weight="800" fill="#67e8f9">CLI</text>
-    <text x="340" y="190" font-size="22" font-weight="800" fill="#f8fafc">svargactl</text>
-    <text x="340" y="218" font-size="14" fill="#94a3b8">version • status • help</text>
-    <path d="M292 244H552" stroke="#1e4c70"/>
-    <text x="292" y="270" font-size="13" fill="#64748b">cmd/svargactl</text>
-  </g>
-  <g>
-    <circle cx="1055" cy="190" r="20" fill="#18153b" stroke="#a78bfa" stroke-width="2"/>
-    <text x="1048" y="197" font-size="16" font-weight="800" fill="#c4b5fd">D</text>
-    <text x="1090" y="190" font-size="22" font-weight="800" fill="#f8fafc">svargad</text>
-    <text x="1090" y="218" font-size="14" fill="#94a3b8">health • version • shutdown</text>
-    <path d="M1042 244H1302" stroke="#39326c"/>
-    <text x="1042" y="270" font-size="13" fill="#64748b">cmd/svargad</text>
-  </g>
+<text x="76" y="910" class="layer">LOCAL DURABILITY</text>
+<rect x="250" y="882" width="1100" height="120" rx="20" fill="#081523" stroke="#2563eb" stroke-width="2"/>
+<rect x="292" y="908" width="480" height="68" rx="12" class="box" stroke="#38bdf8"/>
+<text x="318" y="937" class="label">Disk WAL</text><text x="318" y="961" class="body">CRC32 · append sync · incomplete-tail recovery</text>
+<rect x="828" y="908" width="480" height="68" rx="12" class="box" stroke="#a78bfa"/>
+<text x="854" y="937" class="label">Consensus Metadata Store</text><text x="854" y="961" class="body">JSON metadata · temporary-file replacement</text>
 
-  <!-- Core -->
-  <rect x="350" y="330" width="900" height="205" rx="22" fill="#07111f" stroke="#1d4ed8" stroke-width="2"/>
-  <rect x="375" y="355" width="250" height="155" rx="16" fill="#09233a" stroke="#22d3ee" stroke-width="2"/>
-  <rect x="675" y="355" width="250" height="155" rx="16" fill="#151b38" stroke="#818cf8" stroke-width="2"/>
-  <rect x="975" y="355" width="250" height="155" rx="16" fill="#102b25" stroke="#34d399" stroke-width="2"/>
-  <text x="380" y="342" font-size="11" letter-spacing="2" fill="#60a5fa">DETERMINISTIC CORE</text>
+<text x="76" y="1070" class="layer">AUTOMATED CI VERIFICATION</text>
+<rect x="250" y="1042" width="1100" height="82" rx="16" fill="#071b18" stroke="#10b981" stroke-width="2"/>
+<g><rect x="284" y="1056" width="190" height="52" rx="10" fill="#0b2b24" stroke="#34d399"/><text x="379" y="1089" text-anchor="middle" class="label">gofmt</text>
+<rect x="514" y="1056" width="190" height="52" rx="10" fill="#0b2030" stroke="#38bdf8"/><text x="609" y="1089" text-anchor="middle" class="label">go vet</text>
+<rect x="744" y="1056" width="190" height="52" rx="10" fill="#171536" stroke="#a78bfa"/><text x="839" y="1089" text-anchor="middle" class="label">go test + race</text>
+<rect x="974" y="1056" width="190" height="52" rx="10" fill="#10251f" stroke="#22c55e"/><text x="1069" y="1089" text-anchor="middle" class="label">go build</text></g>
 
-  <text x="405" y="395" font-size="20" font-weight="800" fill="#f8fafc">State Machine</text>
-  <text x="405" y="425" font-size="14" fill="#94a3b8">Explicit state transitions</text>
-  <text x="405" y="450" font-size="14" fill="#94a3b8">Deterministic application</text>
-  <text x="405" y="480" font-size="12" fill="#38bdf8">internal/statemachine</text>
-
-  <text x="705" y="395" font-size="20" font-weight="800" fill="#f8fafc">Consensus State</text>
-  <text x="705" y="425" font-size="14" fill="#94a3b8">Consensus foundations</text>
-  <text x="705" y="450" font-size="14" fill="#94a3b8">State &amp; transition primitives</text>
-  <text x="705" y="480" font-size="12" fill="#a78bfa">internal/consensus</text>
-
-  <text x="1005" y="395" font-size="20" font-weight="800" fill="#f8fafc">Fencing</text>
-  <text x="1005" y="425" font-size="14" fill="#94a3b8">Monotonic epochs</text>
-  <text x="1005" y="450" font-size="14" fill="#94a3b8">Reject stale ownership</text>
-  <text x="1005" y="480" font-size="12" fill="#34d399">internal/fencing</text>
-
-  <!-- Storage -->
-  <rect x="350" y="548" width="900" height="195" rx="22" fill="#07111f" stroke="#0e7490" stroke-width="2"/>
-  <rect x="430" y="578" width="350" height="135" rx="16" fill="#09233a" stroke="#38bdf8" stroke-width="2"/>
-  <rect x="820" y="578" width="350" height="135" rx="16" fill="#171b32" stroke="#a78bfa" stroke-width="2"/>
-  <text x="435" y="565" font-size="11" letter-spacing="2" fill="#22d3ee">DURABLE FOUNDATION</text>
-
-  <text x="460" y="620" font-size="21" font-weight="800" fill="#f8fafc">Disk-backed WAL</text>
-  <text x="460" y="648" font-size="14" fill="#94a3b8">Records • checksums</text>
-  <text x="460" y="673" font-size="14" fill="#94a3b8">Incomplete-tail recovery</text>
-  <text x="460" y="700" font-size="12" fill="#38bdf8">internal/wal/disk_wal.go</text>
-
-  <text x="850" y="620" font-size="21" font-weight="800" fill="#f8fafc">Epoch / Fencing</text>
-  <text x="850" y="648" font-size="14" fill="#94a3b8">Monotonic epoch primitive</text>
-  <text x="850" y="673" font-size="14" fill="#94a3b8">Newer accepted • older rejected</text>
-  <text x="850" y="700" font-size="12" fill="#a78bfa">internal/fencing/epoch.go</text>
-
-  <!-- Verification -->
-  <rect x="260" y="770" width="1080" height="130" rx="20" fill="#08131d" stroke="#34d399" stroke-width="2"/>
-  <g>
-    <rect x="300" y="805" width="190" height="58" rx="12" fill="#0b241d" stroke="#34d399"/>
-    <text x="345" y="841" font-size="18" font-weight="800" fill="#d1fae5">gofmt</text>
-    <rect x="520" y="805" width="190" height="58" rx="12" fill="#0b2030" stroke="#38bdf8"/>
-    <text x="576" y="841" font-size="18" font-weight="800" fill="#dbeafe">go vet</text>
-    <rect x="740" y="805" width="190" height="58" rx="12" fill="#181536" stroke="#a78bfa"/>
-    <text x="795" y="841" font-size="18" font-weight="800" fill="#ede9fe">go test</text>
-    <rect x="960" y="805" width="190" height="58" rx="12" fill="#10251f" stroke="#22c55e"/>
-    <text x="1015" y="841" font-size="18" font-weight="800" fill="#dcfce7">go build</text>
-  </g>
-
-  <!-- arrows / relationships -->
-  <g fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowBlue)">
-    <path d="M590 218H1000"/>
-    <path d="M1175 290V330"/>
-    <path d="M425 290V330"/>
-    <path d="M800 535V578"/>
-    <path d="M950 535V578"/>
-    <path d="M800 743V770"/>
-  </g>
-  <g font-size="12" fill="#64748b">
-    <text x="744" y="211">local control</text>
-    <text x="1185" y="314">serves</text>
-    <text x="438" y="314">drives</text>
-    <text x="812" y="558">persists</text>
-    <text x="966" y="558">guards</text>
-    <text x="814" y="763">verified by</text>
-  </g>
-
-  <!-- legend -->
-  <g transform="translate(80 910)" font-size="12" fill="#64748b">
-    <circle cx="8" cy="0" r="5" fill="#22d3ee"/><text x="20" y="4">interface</text>
-    <circle cx="105" cy="0" r="5" fill="#818cf8"/><text x="117" y="4">core logic</text>
-    <circle cx="210" cy="0" r="5" fill="#34d399"/><text x="222" y="4">safety / verification</text>
-  </g>
-</g>
+<path d="M800 630V652M800 832V872M800 1002V1032" class="arr"/>
+<rect x="250" y="1136" width="1100" height="28" rx="8" fill="#241b12" stroke="#d97706"/>
+<text x="800" y="1156" text-anchor="middle" font-size="13" fill="#fcd34d">Not implemented: peer RPC · elections · replication · quorum commit · snapshots · membership · multi-node fault tests</text>
 </svg>

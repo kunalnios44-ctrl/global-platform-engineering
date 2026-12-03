@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Format, vet, test and build
+    name: Format, vet, test, race and build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -25,9 +25,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.26.x'
-          # This repository currently has no go.sum because go.mod has no external dependencies.
-          # Keep caching disabled rather than creating a synthetic dependency file.
+          go-version: '1.26.4'
           cache: false
 
       - name: Check formatting
@@ -45,6 +43,9 @@ jobs:
 
       - name: Test
         run: go test -count=1 ./...
+
+      - name: Race test
+        run: go test -race -count=1 ./...
 
       - name: Build
         run: go build ./...

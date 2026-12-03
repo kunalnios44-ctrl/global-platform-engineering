@@ -2,48 +2,56 @@
 
 ## 1. Scope
 
-Svarga Mesh Core is a Go-based distributed control-plane learning and engineering project. Its current implementation provides local durability and state primitives. It does not yet implement a complete distributed Raft protocol.
+Svarga Mesh Core is a Go engineering project for local durability, state and control-plane foundations. Current code is a collection of local primitives and a single-process workflow. It is not a completed distributed Raft protocol.
 
-## 2. Logical architecture
+## 2. Current component map
 
 ```text
-Operator / automation
-        |
-    svargactl
-        |
-  Management API (future)
-        |
-     svargad
-        |
-  +-----+-------------------------------+
-  |             |             |         |
-Consensus    State machine  Fencing   Observability
-  |             |             |         |
-Term/vote    Deterministic  Epoch     Metrics/traces
-metadata     transitions    checks    (planned)
-  |
-WAL (durable local append log)
-  |
-Filesystem
+Operator
+   |
+svargactl                  svargad
+(local CLI)                (local HTTP daemon)
+   |                         |
+   |  no management API      | /healthz and /version
+   |  connection yet         |
+   +-----------+-------------+
+               |
+        [No runtime wiring
+         between these yet]
+
+In-process coordinator (library; not served by daemon)
+   |                 |                 |
+Policy engine    Lease lifecycle    Audit chain
+   |                 |                 |
+   +-----------------+-----------------+
+
+Consensus state      State machine       Fencing guard
+       |                   |                   |
+       +-------------------+-------------------+
+                           |
+                    Local storage primitives
+                       WAL / metadata
 ```
+
+The diagram is a package-level view, not a claim that every component is wired into a running service. The coordinator is exercised through package tests; the daemon currently exposes only health and version endpoints.
 
 ## 3. Package responsibilities
 
 ### cmd/svargad
 
-Daemon process boundary. Owns process lifecycle, HTTP listener, health/readiness endpoints, and graceful shutdown. It must not contain consensus or persistence business logic.
+Owns the local HTTP server lifecycle, health/version handlers, configurable bind address, and signal-aware graceful shutdown. The default bind address is loopback. Its health response reports process endpoint availability, not cluster quorum or application readiness.
 
 ### cmd/svargactl
 
-Operator CLI boundary. It should call a versioned management API when that API is introduced. The current status command is explicitly local/static and does not claim to report live cluster health.
+Provides local version, help and status output. Status explicitly reports that the control plane is not connected. There is no daemon management client yet.
 
 ### internal/wal
 
-Append-only local record storage. Records use a length/checksum header, CRC32 integrity check, append synchronization, and torn-tail recovery. This is a local WAL primitive, not a replicated Raft log.
+Append-only local record storage. Records use a length/checksum header, CRC32 integrity check, append synchronization, and incomplete-tail recovery. This is a local WAL primitive, not a replicated Raft log.
 
 ### internal/consensus
 
-Holds the initial Raft role/term/vote state and durable metadata. The current state transition helper is not a complete election implementation. Future protocol work must add RequestVote and AppendEntries validation, election deadlines, heartbeat handling, quorum accounting, commit indexes, and persistent safety rules.
+Contains in-memory Raft role/term/vote state transitions and a separate metadata store. The transition helper is not a complete election implementation and is not yet wired to persist its term/vote state. Future protocol work must add RequestVote and AppendEntries validation, election deadlines, heartbeat handling, quorum accounting, commit indexes, and persistent safety rules.
 
 ### internal/statemachine
 
@@ -51,17 +59,35 @@ Applies explicit events to deterministic state. Future committed log entries sho
 
 ### internal/fencing
 
-Provides a monotonic epoch guard to reject stale actors. In a distributed deployment, epoch authority and persistence must be tied to the consensus-backed ownership decision; an in-memory guard alone is not a distributed lock.
+Provides a mutex-protected monotonic epoch guard to reject stale actors within the local process. In a distributed deployment, epoch authority and persistence must be tied to the consensus-backed ownership decision; an in-memory guard alone is not a distributed lock.
 
-## 4. Safety invariants
+### internal/lease
+
+Models workload lease states, expiry checks, and guarded state transitions. Terminal states cannot be reactivated.
+
+### internal/policy
+
+Evaluates workload allowlists, SHA-256 digest format, TTL bounds, and permitted egress targets. It generates an ephemeral capability token after a successful local evaluation. This is a policy primitive, not an external identity or authorization service.
+
+### internal/audit
+
+Maintains an in-memory SHA-256-linked record sequence. Access is synchronized for concurrent appends and reads. The log is not persistent, externally anchored, or tamper-proof against an actor able to rewrite process memory.
+
+### internal/controlplane
+
+Coordinates policy evaluation, lease transitions and audit recording in-process. It is not currently exposed through an HTTP or RPC management API and is not a multi-node control plane.
+
+## 4. Safety invariants and current limits
 
 1. A WAL append is acknowledged only after the record has been written and synced.
 2. A malformed or incomplete WAL tail must never be interpreted as a valid record.
 3. A node must never move to an older consensus term.
-4. A vote must not be granted twice in one term once the full election protocol is implemented.
-5. State-machine application must be deterministic and ordered by committed log index.
+4. A same-term transition back to follower must preserve the vote already recorded for that term.
+5. State-machine application must be deterministic and ordered by committed log index when replicated log integration exists.
 6. A stale fencing epoch must be rejected at the resource boundary, not merely by a caller-side check.
 7. Health checks must not imply consensus quorum or application readiness unless those conditions are actually checked.
+
+Items that depend on the future replicated protocol remain design invariants, not claims of completed functionality.
 
 ## 5. Planned runtime boundaries
 
