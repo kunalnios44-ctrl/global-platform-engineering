@@ -43,18 +43,16 @@ The diagram represents current source packages. The CLI is not connected to the 
 
 ## Implemented components
 
-| Component | Current responsibility | Source |
-|---|---|---|
-| Disk WAL | Length-prefixed records, CRC32 integrity, append sync and incomplete-tail recovery | [internal/wal](internal/wal/) |
-| Consensus state | In-memory Raft role, term and vote state; metadata stored separately | [internal/consensus](internal/consensus/) |
-| Fencing | Mutex-protected monotonic epoch guard and stale-epoch rejection | [internal/fencing](internal/fencing/) |
-| State machine | Explicit deterministic state transitions and event replay | [internal/statemachine](internal/statemachine/) |
-| Lease lifecycle | Admission, activation, expiry, revocation and failure transitions | [internal/lease](internal/lease/) |
-| Policy engine | Workload allowlist, SHA-256 digest validation, TTL bounds and egress allowlist | [internal/policy](internal/policy/) |
-| Audit log | In-memory SHA-256-linked records with integrity verification and synchronized access | [internal/audit](internal/audit/) |
-| Local coordinator | In-process policy, lease and audit workflow | [internal/controlplane](internal/controlplane/) |
-| Daemon | Local HTTP health/version endpoints and signal-aware shutdown | [cmd/svargad](cmd/svargad/) |
-| CLI | Local version/help and explicitly disconnected status commands | [cmd/svargactl](cmd/svargactl/) |
+- **Disk WAL** — Length-prefixed records, CRC32 integrity, append sync and incomplete-tail recovery. ([source](internal/wal/))
+- **Consensus state** — In-memory Raft role, term and vote state; metadata is stored separately. ([source](internal/consensus/))
+- **Fencing** — Mutex-protected monotonic epoch guard and stale-epoch rejection. ([source](internal/fencing/))
+- **State machine** — Explicit deterministic state transitions and event replay. ([source](internal/statemachine/))
+- **Lease lifecycle** — Admission, activation, expiry, revocation and failure transitions. ([source](internal/lease/))
+- **Policy engine** — Workload allowlist, SHA-256 digest validation, TTL bounds and egress allowlist. ([source](internal/policy/))
+- **Audit log** — In-memory SHA-256-linked records with integrity verification and synchronized access. ([source](internal/audit/))
+- **Local coordinator** — In-process policy, lease and audit workflow. ([source](internal/controlplane/))
+- **Daemon** — Local HTTP health/version endpoints and signal-aware shutdown. ([source](cmd/svargad/))
+- **CLI** — Local version/help and explicitly disconnected status commands. ([source](cmd/svargactl/))
 
 ## Repository layout
 
@@ -105,15 +103,15 @@ A passing workflow proves only that the configured checks passed for that revisi
 
 The following capabilities are not implemented as a complete distributed system:
 
-- peer-to-peer RPC and authenticated peer identity
+- Peer-to-peer RPC and authenticated peer identity
 - RequestVote / AppendEntries protocol handling
-- election timers, heartbeats and quorum accounting
-- replicated log and quorum commit
-- snapshot creation, restore and log compaction
-- cluster membership changes
-- consensus-backed persistent term/vote integration
-- multi-node partition, crash and recovery testing
-- resource-side distributed fencing
+- Election timers, heartbeats and quorum accounting
+- Replicated log and quorum commit
+- Snapshot creation, restore and log compaction
+- Cluster membership changes
+- Consensus-backed persistent term/vote integration
+- Multi-node partition, crash and recovery testing
+- Resource-side distributed fencing
 
 The audit chain is in-memory, not persistent external audit storage. The coordinator is a local workflow, not a networked control plane. The daemon health endpoint reports process health only; it does not report cluster health. The CLI status command does not query a running daemon.
 
