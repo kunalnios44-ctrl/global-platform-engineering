@@ -9,13 +9,20 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Go-1.26.4-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go 1.26.4">
+  <img src="https://img.shields.io/badge/Git-Version_Control-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git version control">
+  <img src="https://img.shields.io/badge/GitHub_Actions-CI%2FCD-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions">
+  <img src="https://img.shields.io/badge/Termux-Android_Development-000000?style=for-the-badge&logo=android&logoColor=white" alt="Termux development environment">
+  <img src="https://img.shields.io/badge/Dependencies-Go_Standard_Library-5B8C5A?style=for-the-badge" alt="No third-party Go module dependencies">
+</p>
+
+<p align="center">
   <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions/workflows/verify.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/kunalnios44-ctrl/svarga-mesh-core/verify.yml?branch=main&style=for-the-badge&label=CI%20VERIFY" alt="GitHub Actions verification status">
   </a>
   <a href="https://github.com/kunalnios44-ctrl/svarga-mesh-core/commits/main">
     <img src="https://img.shields.io/github/last-commit/kunalnios44-ctrl/svarga-mesh-core?style=for-the-badge&label=LAST%20COMMIT" alt="Latest commit">
   </a>
-  <img src="https://img.shields.io/badge/Go-1.26.4-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go 1.26.4">
 </p>
 
 <p align="center">
@@ -32,6 +39,23 @@
 Svarga Mesh Core is a Go engineering project for implementing and testing lower-level components that a distributed control plane may need. The repository currently contains local storage, state and safety primitives, a small local daemon, a local CLI, and an in-process control-plane workflow.
 
 The implementation is incremental. A package being present does not mean that a complete distributed protocol or production service exists.
+
+## Tooling and engineering workflow
+
+The project is developed with Go 1.26.4 in an Android Termux environment and versioned with Git. GitHub Actions provides the repository's automated verification workflow.
+
+| Tool / practice | How it is used |
+|---|---|
+| Go 1.26.4 | Implementation, package tests and builds |
+| Git | Version history and reviewable changes |
+| GitHub Actions | Automated checks on pushes and pull requests to `main` |
+| gofmt | Formatting check for tracked Go source |
+| go vet | Static analysis checks |
+| go test | Package test suite |
+| Go race detector | Race-enabled test run |
+| go build | Build verification |
+
+The Go module currently declares no third-party dependencies. See [go.mod](go.mod) and the [verification workflow](.github/workflows/verify.yml).
 
 ## Architecture
 
@@ -122,12 +146,22 @@ Do not use this repository as a production consensus database or as the sole aut
 - [Architecture notes](docs/ARCHITECTURE.md)
 - [Proof of Work and verification evidence](docs/PROOF_OF_WORK.md)
 - [Commit history](https://github.com/kunalnios44-ctrl/svarga-mesh-core/commits/main)
+- [Automated CI history](https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions)
 
 Source code, tests, Git history and CI runs are the evidence for this project. Descriptions and diagrams explain those artifacts; they do not replace them.
 
-## Development disclosure
+## AI assistance and verification disclosure
 
-AI assistance has been used during parts of planning, review, debugging and documentation. This is disclosed transparently. Implementation and verification claims remain inspectable through source files, tests, commit history and workflow runs.
+AI assistance has been used during parts of planning, code review, debugging and documentation. This is stated openly rather than presenting AI-assisted text as implementation evidence.
+
+AI assistance does not mean that an AI system independently executed commands on the development device. Actual implementation and verification evidence must be checked in the source files, tests, commit history and workflow logs. Only checks that have actually completed successfully for a specific revision should be described as passing.
+
+## Development environment
+
+- Device workflow: Android with Termux.
+- Language/toolchain: Go 1.26.4.
+- Module: `github.com/kunalnios44-ctrl/svarga-mesh-core`.
+- External Go module dependencies: none currently declared.
 
 ---
 
