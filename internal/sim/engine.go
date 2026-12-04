@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/kunalnios44-ctrl/svarga-mesh-core/nordic-fault-sim/internal/clock"
-	"github.com/kunalnios44-ctrl/svarga-mesh-core/nordic-fault-sim/internal/fault"
-	"github.com/kunalnios44-ctrl/svarga-mesh-core/nordic-fault-sim/internal/report"
+	"github.com/kunalnios44-ctrl/svarga-mesh-core/internal/clock"
+	"github.com/kunalnios44-ctrl/svarga-mesh-core/internal/fault"
+	"github.com/kunalnios44-ctrl/svarga-mesh-core/internal/report"
 )
 
 // Config defines the deterministic parameters for a cluster simulation run.
@@ -33,10 +33,10 @@ type nodeState struct {
 
 // Engine executes step-by-step deterministic fault simulations and verifies safety invariants.
 type Engine struct {
-	cfg     Config
-	inj     *fault.Injector
-	auditor *report.Auditor
-	nodes   []*nodeState
+	cfg      Config
+	inj      *fault.Injector
+	auditor  *report.Auditor
+	nodes    []*nodeState
 	maxEpoch uint64
 }
 
@@ -78,14 +78,14 @@ func (e *Engine) Run() report.Summary {
 
 	for step := 1; step <= e.cfg.Steps; step++ {
 		elapsed = time.Duration(step) * e.cfg.Tick
-		e.stepCluster(step, elapsed)
+		e.stepCluster(elapsed)
 		e.verifyInvariants(step, elapsed)
 	}
 
 	return e.auditor.Finalize(e.cfg.Steps, elapsed)
 }
 
-func (e *Engine) stepCluster(step int, elapsed time.Duration) {
+func (e *Engine) stepCluster(elapsed time.Duration) {
 	// 1. Evaluate active leader lease renewal or step-down under clock drift, disk stall, and network partition.
 	for _, n := range e.nodes {
 		if !n.isLeader {
