@@ -1,0 +1,57 @@
+{
+  "name": "split-brain-fence-and-clock-drift",
+  "seed": 42,
+  "node_ids": [
+    "node-1",
+    "node-2",
+    "node-3"
+  ],
+  "steps": 40,
+  "tick_ms": 100,
+  "lease_ttl_ms": 500,
+  "initial_skew": {
+    "node-1": 1.04,
+    "node-2": 1.0,
+    "node-3": 0.97
+  },
+  "initial_offset_ms": {
+    "node-1": 35,
+    "node-2": 0,
+    "node-3": -20
+  },
+  "rules": [
+    {
+      "ID": "rule-wan-jitter",
+      "Kind": "latency",
+      "Source": "*",
+      "Target": "*",
+      "DropRate": 0.0,
+      "BaseDelay": 30000000,
+      "Jitter": 25000000,
+      "ActiveFrom": 200000000,
+      "ActiveTo": 3800000000
+    },
+    {
+      "ID": "rule-isolate-node1",
+      "Kind": "partition",
+      "Source": "node-1",
+      "Target": "*",
+      "DropRate": 1.0,
+      "BaseDelay": 0,
+      "Jitter": 0,
+      "ActiveFrom": 800000000,
+      "ActiveTo": 1800000000
+    },
+    {
+      "ID": "rule-wal-disk-stall",
+      "Kind": "disk_stall",
+      "Source": "node-2",
+      "Target": "wal",
+      "DropRate": 0.0,
+      "BaseDelay": 600000000,
+      "Jitter": 50000000,
+      "ActiveFrom": 2200000000,
+      "ActiveTo": 2700000000
+    }
+  ]
+}
