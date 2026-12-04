@@ -13,15 +13,15 @@ import (
 )
 
 type scenarioFile struct {
-	Name          string            `json:"name"`
-	Seed          int64             `json:"seed"`
-	NodeIDs       []string          `json:"node_ids"`
-	Steps         int               `json:"steps"`
-	TickMS        int               `json:"tick_ms"`
-	LeaseTTLMS    int               `json:"lease_ttl_ms"`
-	Rules         []fault.Rule      `json:"rules"`
+	Name          string             `json:"name"`
+	Seed          int64              `json:"seed"`
+	NodeIDs       []string           `json:"node_ids"`
+	Steps         int                `json:"steps"`
+	TickMS        int                `json:"tick_ms"`
+	LeaseTTLMS    int                `json:"lease_ttl_ms"`
+	Rules         []fault.Rule       `json:"rules"`
 	InitialSkew   map[string]float64 `json:"initial_skew"`
-	InitialOffset map[string]int    `json:"initial_offset_ms"`
+	InitialOffset map[string]int     `json:"initial_offset_ms"`
 }
 
 func main() {
