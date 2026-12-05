@@ -33,7 +33,32 @@
 </p>
 
 ---
+# Kunal Kashyap
 
+**Systems, Platform & DevSecOps Engineer**  
+Go • Kubernetes • Terraform (HCL) • Linux eBPF • Zero-Trust Security
+
+I design, build, and verify fault-tolerant distributed systems and cloud-native infrastructure from first principles. Working directly from a Linux (Android/Termux) environment, I focus on modular backend architecture, automated testing, and reproducible CI/CD verification.
+
+- **Target Roles:** Mid-Level Platform, Cloud, or Systems Engineer (Finland, Sweden, Denmark — Open to Relocation)
+- **Email:** kunalnios44@gmail.com
+
+---
+
+### Engineering Portfolio (Verified Proof of Work)
+
+| Project | Stack & Focus | Implementation & Verification |
+| :--- | :--- | :--- |
+| **[Svarga Mesh Core](https://github.com)** | Go • Distributed Systems • Storage | Zero-dependency Go storage and consensus foundations: CRC32-checksummed Write-Ahead Log (WAL), monotonic epoch fencing, SHA-256 audit chain, and `-race` verified CI. |
+| **[Enterprise Platform Mesh](https://github.com)** | Kubernetes • eBPF • DevSecOps | Modular IDP featuring Kubernetes RBAC/admission guardrails, Linux eBPF traffic resilience (`chaos_tc.c`), FastAPI payment prototype, OpenTelemetry, and 19 ADRs. |
+| **[Cloud DevSecOps Architecture](https://github.com)** | Terraform (HCL) • AWS • Docker HA | Zero-Trust AWS cloud infrastructure patterns, high-availability container configurations, and automated CI/CD security verification gates. |
+
+---
+
+### Engineering Approach
+- **Verification-First:** Every component is backed by automated unit tests, static analysis (`go vet`, `pip-audit`, `Bandit`), and reproducible GitHub Actions logs.
+- **Security & Reliability:** Enforcing least-privilege access, Zero-Trust CI gates, and deterministic failure recovery across infrastructure and workloads.
+- 
 ## Project overview
 
 Svarga Mesh Core is a Go engineering project for implementing and testing lower-level components that a distributed control plane may need. The repository currently contains local storage, state and safety primitives, a small local daemon, a local CLI, and an in-process control-plane workflow.
