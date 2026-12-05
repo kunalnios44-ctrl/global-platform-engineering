@@ -65,7 +65,15 @@ The Go module currently declares no third-party dependencies. See [go.mod](go.mo
   </a>
 </p>
 
-A verified screen-recording or demo video has not yet been added to this repository. Until an original recording is available, use the repository's source code, test suite and GitHub Actions logs as the verifiable project evidence.
+<p align="center">
+  <img src="./assets/svarga-mesh-core-tests-1.gif" width="100%" alt="Svarga Mesh Core Go test execution in Termux">
+</p>
+
+<p align="center">
+  <strong>Local test execution proof — Go package tests run with <code>go test -count=1 ./...</code> in Termux.</strong>
+</p>
+
+This recording shows a local test run. For reproducible verification of a specific repository revision, use the source code, test suite and GitHub Actions logs linked below.
 
 - **Automated verification:** [Open the GitHub Actions workflow](https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions/workflows/verify.yml)
 - **Workflow history and logs:** [View all Actions runs](https://github.com/kunalnios44-ctrl/svarga-mesh-core/actions)
@@ -80,7 +88,6 @@ go vet ./...
 go build ./...
 ```
 
-Only add a video here after capturing the actual application and test execution on the development device. No stock, generated or third-party footage is presented as a Svarga Mesh Core demo.
 
 ---
 
